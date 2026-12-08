@@ -17,21 +17,9 @@
     "h1": "SABAH MARŞ",
     "h2": "AĞIR MI DÖNÜYOR?",
     "sub": "Soğuk güç düşürür <o>|</o> Marş daha çok güç ister",
-    "feats": [
-     [
-      "gauge",
-      "ÜCRETSİZ",
-      "AKÜ TESTİ"
-     ],
-     [
-      "clock",
-      "2 DAKİKADA",
-      "SONUÇ"
-     ]
-    ],
-    "hero": "urun-bosch-s5a08.png"
+    "sahne": "kis_aku"
    },
-   "caption": "Hava soğudukça akünün verebildiği güç düşer. Motor ise soğukta daha ağır döner, çalışmak için daha fazla güç ister. Yaz boyunca sıcakta yıpranmış bir akü, ilk soğuk sabahlarda pes eder. ❄️🔋\n\nSabahları marş eskisinden ağır dönüyorsa, akünüz size haber veriyor demektir.\n\nAkünüzü dijital cihazla 2 dakikada test ediyoruz. Sağlamsa sağlam deriz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
+   "caption": "Bu sabah kontağı çevirdiğinizde marş bir an düşündü mü? 🤔❄️\n\nO bir saniyelik tereddüt, akünüzün size verdiği ilk sinyal.\n\nHava soğudukça akünün verebildiği güç düşer, motor ise soğukta daha ağır döner ve daha fazla güç ister. Yaz boyunca sıcakta yıpranmış bir akü, ilk soğuk sabahlarda pes eder.\n\nAkünüzü dijital cihazla 2 dakikada ücretsiz test ediyoruz. Sağlamsa sağlam deriz.\n\nSizin aracınız bu sabah kaçıncı denemede çalıştı? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
   },
   {
    "slug": "Takviye_Dogru_Sira",

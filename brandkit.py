@@ -367,6 +367,10 @@ def render_all(p, slug):
 def post_from_dict(d, title=''):
     """konular.json içindeki 'post' sözlüğünü Post nesnesine çevirir."""
     d = dict(d)
+    if d.get('sahne'):
+        sys.path.insert(0, str(KIT))
+        from sahneler import SAHNE
+        d['hero_svg'] = SAHNE[d.pop('sahne')]()
     if d.get('feats'):
         d['feats'] = [(ICON[i], a, b) for i, a, b in d['feats']]
     for k in ('badge', 'dealer'):
