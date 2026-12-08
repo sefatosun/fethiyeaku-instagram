@@ -1,0 +1,988 @@
+{
+ "aciklama": "Fethiye Akü günlük Instagram konu takvimi. Gün indeksi = (bugün - baslangic).gün. Liste bitince KILAVUZ.md 'Liste bitince' bölümüne göre yeni konu üretilir.",
+ "baslangic": "2026-12-09",
+ "ozel_gunler": {
+  "2026-12-31": "yilbasi"
+ },
+ "gonderiler": [
+  {
+   "slug": "Kisa_Hazirlik_Soguk_Aku",
+   "post": {
+    "badge": [
+     "KIŞ",
+     "AKÜ",
+     "UYARISI"
+    ],
+    "kicker": "HAVA SOĞUDU, AKÜ YORULDU",
+    "h1": "SABAH MARŞ",
+    "h2": "AĞIR MI DÖNÜYOR?",
+    "sub": "Soğuk güç düşürür <o>|</o> Marş daha çok güç ister",
+    "feats": [
+     [
+      "gauge",
+      "ÜCRETSİZ",
+      "AKÜ TESTİ"
+     ],
+     [
+      "clock",
+      "2 DAKİKADA",
+      "SONUÇ"
+     ]
+    ],
+    "hero": "urun-bosch-s5a08.png"
+   },
+   "caption": "Hava soğudukça akünün verebildiği güç düşer. Motor ise soğukta daha ağır döner, çalışmak için daha fazla güç ister. Yaz boyunca sıcakta yıpranmış bir akü, ilk soğuk sabahlarda pes eder. ❄️🔋\n\nSabahları marş eskisinden ağır dönüyorsa, akünüz size haber veriyor demektir.\n\nAkünüzü dijital cihazla 2 dakikada test ediyoruz. Sağlamsa sağlam deriz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
+  },
+  {
+   "slug": "Takviye_Dogru_Sira",
+   "post": {
+    "badge": [
+     "4",
+     "ADIMDA",
+     "TAKVİYE"
+    ],
+    "kicker": "TAKVİYE ALIRKEN SIRA ÖNEMLİ",
+    "h1": "KABLOYU",
+    "h2": "DOĞRU BAĞLAYIN",
+    "sub": "Yanlış sıra <o>|</o> Kıvılcım ve elektronik arıza",
+    "rows": [
+     [
+      "KIRMIZI → BOŞ AKÜ ARTI (+)",
+      "Önce aküsü biten aracın artı kutbu"
+     ],
+     [
+      "KIRMIZI → DOLU AKÜ ARTI (+)",
+      "Sonra yardım eden aracın artı kutbu"
+     ],
+     [
+      "SİYAH → DOLU AKÜ EKSİ (−)",
+      "Yardım eden aracın eksi kutbu"
+     ],
+     [
+      "SİYAH → BOŞ ARAÇTA ŞASİ",
+      "Akü eksisine değil, boyasız metal noktaya"
+     ]
+    ]
+   },
+   "caption": "Takviye kablosu herkesin bagajında var, doğru sırasını bilen az. ⚡\n\n1️⃣ Kırmızı kıskaç → aküsü biten aracın ARTI (+) kutbu\n2️⃣ Kırmızının diğer ucu → yardım eden aracın ARTI (+) kutbu\n3️⃣ Siyah kıskaç → yardım eden aracın EKSİ (−) kutbu\n4️⃣ Siyahın diğer ucu → aküsü biten araçta motor bloğu veya boyasız metal bir nokta (akünün eksisine değil)\n\nÇalıştıktan sonra kabloları tam ters sırayla sökün.\n\nSon bağlantının aküden uzakta yapılmasının sebebi, bağlantı anında oluşabilecek kıvılcımı aküden uzak tutmak.\n\nKaydedin, lazım olduğu gün elinizin altında olsun. 📌\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#takviye #akü #fethiyeakü #araçbakımı #oto"
+  },
+  {
+   "slug": "Procharge_Tanitim",
+   "post": {
+    "dealer": [
+     "logo-procharge.png",
+     "FETHİYE AKÜ MARKASI"
+    ],
+    "kicker": "KENDİ MARKAMIZ, KENDİ SÖZÜMÜZ",
+    "h1": "PROCHARGE",
+    "h2": "2 YIL GARANTİ",
+    "sub": "Yüksek marş gücü <o>|</o> Fethiye Akü güvencesiyle",
+    "feats": [
+     [
+      "shield",
+      "2 YIL",
+      "GARANTİ"
+     ],
+     [
+      "bolt",
+      "YÜKSEK",
+      "MARŞ GÜCÜ"
+     ]
+    ],
+    "hero": "urun-procharge-aku.png"
+   },
+   "caption": "Raflarımızdaki markaları yıllardır biz seçiyoruz. Kendi markamızı da aynı titizlikle hazırladık. ⚡\n\n**PROCHARGE Ultra Performance**\n✅ 2 yıl garanti\n✅ Yüksek marş gücü\n✅ Geniş amper seçeneği\n\nKendi markamız olduğu için arkasında da biz duruyoruz. Garanti için başka kapı aramazsınız.\n\nAracınıza uygun modeli birlikte seçelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#procharge #akü #fethiyeakü #fethiye #oto"
+  },
+  {
+   "slug": "Aku_Voltaj_Rehberi",
+   "post": {
+    "badge": [
+     "12V",
+     "VOLTAJ",
+     "REHBERİ"
+    ],
+    "kicker": "MULTİMETRE NE DİYOR?",
+    "h1": "AKÜNÜZÜN",
+    "h2": "DOLULUK ORANI",
+    "sub": "Motor kapalı, en az 2 saat dinlenmiş akü ile ölçün",
+    "rows": [
+     [
+      "12,6 – 12,7 V",
+      "Tam dolu, sağlıklı"
+     ],
+     [
+      "12,4 V",
+      "Yaklaşık dörtte üç dolu"
+     ],
+     [
+      "12,2 V",
+      "Yarı dolu, şarj gerekli"
+     ],
+     [
+      "12,0 V ve altı",
+      "Boş, test ettirin"
+     ]
+    ]
+   },
+   "caption": "Evde multimetreniz varsa, akünüzün durumunu kabaca kendiniz görebilirsiniz. 🔍\n\nMotor kapalıyken ve araç en az birkaç saat durmuşken ölçün:\n\n🟢 12,6 – 12,7 V → tam dolu\n🟡 12,4 V → yaklaşık %75\n🟠 12,2 V → yarı dolu, şarj edilmeli\n🔴 12,0 V ve altı → boş\n\nMotor çalışırken 13,8 – 14,7 V arası görmelisiniz; bu, şarj sisteminin (alternatör) çalıştığını gösterir.\n\n⚠️ Voltaj tek başına yeterli değildir. Dolu görünen bir akü yük altında çökebilir. Kesin sonuç için yük testi gerekir, o da bizde ücretsiz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #multimetre #araçbakımı #oto"
+  },
+  {
+   "slug": "Pazar_Acik",
+   "post": {
+    "badge": [
+     "AÇIK",
+     "HAFTANIN",
+     "7 GÜNÜ"
+    ],
+    "kicker": "AKÜ GÜN SEÇMEZ",
+    "h1": "PAZAR GÜNLERİ DE",
+    "h2": "HİZMETİNİZDEYİZ",
+    "sub": "Tatilde de açığız <o>|</o> Yolda kalmayın",
+    "feats": [
+     [
+      "tools",
+      "YERİNDE",
+      "AKÜ MONTAJI"
+     ],
+     [
+      "gauge",
+      "ÜCRETSİZ",
+      "AKÜ TESTİ"
+     ]
+    ],
+    "hero": "urun-procharge-efb70.png"
+   },
+   "caption": "Akü gün seçmez. Biz de seçmiyoruz. ⚡\n\nPazar günleri de açığız. Hafta içi fırsat bulamadıysanız ya da tatil günü aracınız çalışmadıysa kapımız açık.\n\n✅ Akü satışı ve montajı\n✅ Ücretsiz akü testi\n✅ Bulunduğunuz yere geliyoruz\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#fethiyeakü #akü #fethiye #pazar #oto"
+  },
+  {
+   "slug": "CCA_Nedir",
+   "post": {
+    "badge": [
+     "CCA",
+     "ETİKETİ",
+     "OKUMAK"
+    ],
+    "kicker": "AKÜ ETİKETİNDEKİ RAKAMLAR",
+    "h1": "AH VE AMPER",
+    "h2": "NE ANLATIR?",
+    "sub": "Etiketi okuyan doğru aküyü seçer",
+    "specs": [
+     [
+      "12V",
+      "VOLTAJ"
+     ],
+     [
+      "70Ah",
+      "KAPASİTE"
+     ],
+     [
+      "760A",
+      "MARŞ GÜCÜ"
+     ]
+    ],
+    "feats": [
+     [
+      "battery",
+      "Ah",
+      "DEPOLANAN ENERJİ"
+     ],
+     [
+      "bolt",
+      "A (EN)",
+      "SOĞUKTA MARŞ GÜCÜ"
+     ]
+    ],
+    "hero": "urun-varta-n70-efb.png"
+   },
+   "caption": "Akünün etiketinde üç rakam var. Doğru aküyü seçmek için hepsini bilmek gerekiyor. 🔋\n\n**12V** → Voltaj. Binek araçların neredeyse tamamı 12 volttur.\n\n**Ah (amper-saat)** → Kapasite. Akünün ne kadar enerji depoladığını gösterir. Araç dururken radyo, ışık gibi tüketimleri ne kadar süre karşılayabileceğini belirler.\n\n**A (EN)** → Soğuk marş akımı. Akünün dondurucu soğukta motoru döndürmek için verebileceği anlık güçtür. Kışın en kritik değer budur.\n\nDaha yüksek her zaman daha iyi değildir; doğrusu, aracınızın üreticisinin istediği değerdir. Plakanızı söyleyin, doğrusunu bulalım.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #aküseçimi #fethiye #oto"
+  },
+  {
+   "slug": "Bosch_S5A08_AGM",
+   "post": {
+    "badge": [
+     "AGM",
+     "START-STOP",
+     "TEKNOLOJİSİ"
+    ],
+    "dealer": [
+     "logo-bosch.png",
+     "BÖLGE BAYİİ"
+    ],
+    "kicker": "S5 A08 <o>·</o> AGM 70AH",
+    "h1": "START-STOP'UN",
+    "h2": "EN ÜST SINIFI",
+    "sub": "Cam elyaf teknolojisi <o>|</o> Sızdırmaz yapı",
+    "specs": [
+     [
+      "12V",
+      "VOLTAJ"
+     ],
+     [
+      "70Ah",
+      "KAPASİTE"
+     ],
+     [
+      "760A",
+      "MARŞ GÜCÜ"
+     ]
+    ],
+    "feats": [
+     [
+      "cycle",
+      "YÜKSEK",
+      "ÇEVRİM ÖMRÜ"
+     ],
+     [
+      "shield",
+      "SIZDIRMAZ",
+      "GÜVENLİ YAPI"
+     ]
+    ],
+    "hero": "urun-bosch-s5a08.png"
+   },
+   "caption": "Start-stop aküsünün en üst sınıfı: AGM. 🔋\n\n**BOSCH S5 A08** — 12V / 70Ah / 760A (EN)\n\nAGM'de asit sıvı hâlde durmaz, cam elyaf matın içine emilmiştir.\n⚡ Gün içinde defalarca boşalıp dolmaya dayanıklıdır\n⚡ Sızdırmazdır, titreşime dayanıklıdır\n\n⚠️ Aracınıza fabrikadan AGM takılı geldiyse yerine EFB veya düz akü takmayın.\n\nFethiye Akü olarak Bosch bölge bayiiyiz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#bosch #agm #startstop #fethiyeakü #akü"
+  },
+  {
+   "slug": "Kacak_Akim",
+   "post": {
+    "badge": [
+     "?",
+     "KAÇAK",
+     "AKIM"
+    ],
+    "kicker": "YENİ AKÜ DE BİTİYORSA",
+    "h1": "SORUN AKÜDE",
+    "h2": "OLMAYABİLİR",
+    "sub": "Araç kapalıyken bile bir şey akü yiyor olabilir",
+    "rows": [
+     [
+      "ARKA KAPI / BAGAJ LAMBASI",
+      "Kapanmayan bir lamba bütün gece yanar"
+     ],
+     [
+      "SONRADAN TAKILAN CİHAZLAR",
+      "Kamera, alarm, multimedya bağlantıları"
+     ],
+     [
+      "ARIZALI RÖLE VEYA MODÜL",
+      "Uykuya geçmeyen elektronik"
+     ],
+     [
+      "ALTERNATÖR DİYOTU",
+      "Araç kapalıyken aküyü boşaltabilir"
+     ]
+    ]
+   },
+   "caption": "Akünüzü değiştirdiniz, birkaç gün sonra yine bitti. Sorun büyük ihtimalle akü değil, kaçak akım. 🔍\n\nAraç kapalıyken de bazı sistemler çok az akım çeker; bu normaldir. Ama bir arıza bu tüketimi büyütürse, akü birkaç günde biter.\n\nEn sık sebepler:\n▪️ Kapanmayan bagaj veya torpido lambası\n▪️ Sonradan takılan kamera, alarm, multimedya\n▪️ Uykuya geçmeyen bir modül veya yapışık kalan röle\n▪️ Arızalı alternatör diyotu\n\nYeni aküyü takıp sorunu çözmeden geçmek, yeni aküyü de öldürür. Önce ölçüm, sonra değişim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#kaçakakım #akü #fethiyeakü #otoelektrik #oto"
+  },
+  {
+   "slug": "Takviye_Cihazi",
+   "post": {
+    "badge": [
+     "3'Ü 1",
+     "ARADA",
+     "TEK CİHAZ"
+    ],
+    "kicker": "TAKVİYE İÇİN KİMSEYİ BEKLEMEYİN",
+    "h1": "ARACINIZI",
+    "h2": "KENDİNİZ ÇALIŞTIRIN",
+    "sub": "İkinci araca gerek yok <o>|</o> Bagajınızda dursun",
+    "specs": [
+     [
+      "MARŞ",
+      "TAKVİYE"
+     ],
+     [
+      "KOMPRESÖR",
+      "LASTİK ŞİŞİRME"
+     ],
+     [
+      "USB",
+      "POWERBANK"
+     ]
+    ],
+    "hero": "urun-jumpstarter.png"
+   },
+   "caption": "Akü bitti, etrafta kimse yok. Bu senaryo artık sizi bağlamaz. ⚡\n\nBagajınızda duran tek cihaz üç iş görür:\n1️⃣ Takviye: kabloya, ikinci araca gerek yok\n2️⃣ Kompresör: dijital göstergeyle lastik şişirme\n3️⃣ Powerbank: telefon şarjı\n\n⚠️ Kendi şarjı dolu olmalı. Kışın 2–3 ayda bir şarj edin.\n\nAracınızın motor hacmine uygun modeli birlikte seçelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#jumpstarter #takviye #kompresör #fethiyeakü #oto"
+  },
+  {
+   "slug": "Uzun_Sure_Park",
+   "post": {
+    "badge": [
+     "TATİL",
+     "UZUN",
+     "PARK"
+    ],
+    "kicker": "ARAÇ HAFTALARCA DURACAKSA",
+    "h1": "DÖNÜŞTE",
+    "h2": "MARŞ BASSIN",
+    "sub": "Uzun park öncesi 3 küçük önlem",
+    "rows": [
+     [
+      "TAM ŞARJLI BIRAKIN",
+      "Kısa yol yerine son gün uzun sürüş"
+     ],
+     [
+      "TÜKETİCİLERİ KAPATIN",
+      "Kamera, şarj aleti, iç lamba"
+     ],
+     [
+      "UZUN SÜREYSE EKSİYİ SÖKÜN",
+      "Kodlu radyo ve ayarlara dikkat"
+     ]
+    ]
+   },
+   "caption": "Yılbaşı tatili, yurt dışı, uzun bir iş seyahati... Araç haftalarca duracaksa, dönüşte sizi bekleyen sürpriz akü olabilir. 🔋\n\nKüçük önlemler:\n▪️ Son gün aracı kısa değil uzun bir yolda kullanın, akü dolu kalsın\n▪️ Torpidodaki şarj aletini, araç kamerasını, iç lambayı kapatın\n▪️ Bir aydan uzun duracaksa akünün eksi kutbunu sökmeyi düşünün (bazı araçlarda radyo kodu ve ayarlar gidebilir, önce sorun)\n\nDönüşte marş basmazsa: bir telefon, biz geliriz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #tatil #fethiye #oto"
+  },
+  {
+   "slug": "Varta_N70_EFB",
+   "post": {
+    "dealer": [
+     "logo-varta-clarios.png",
+     "SATIŞ NOKTASI"
+    ],
+    "kicker": "DYNAMIC EFB <o>·</o> N70",
+    "h1": "START-STOP İÇİN",
+    "h2": "2 KAT ÖMÜR",
+    "sub": "Almanya mühendisliği <o>|</o> Bakım gerektirmez",
+    "specs": [
+     [
+      "12V",
+      "VOLTAJ"
+     ],
+     [
+      "70Ah",
+      "KAPASİTE"
+     ],
+     [
+      "760A",
+      "MARŞ GÜCÜ"
+     ]
+    ],
+    "feats": [
+     [
+      "cycle",
+      "2 KAT",
+      "ÇEVRİM ÖMRÜ"
+     ],
+     [
+      "shield",
+      "OE",
+      "STANDARDINDA"
+     ]
+    ],
+    "hero": "urun-varta-n70-efb.png"
+   },
+   "caption": "Aracınızda start-stop var mı? O zaman düz akü değil, EFB. 🔋\n\n**VARTA Dynamic EFB N70** — 12V / 70Ah / 760A (EN)\n✅ Geleneksel aküye göre 2 kat kullanım ömrü\n✅ Temel seviye start-stop sistemleri için\n✅ Orijinal ekipman (OE) kriterlerini karşılar\n✅ Bakım gerektirmez\n\nAracınıza uyuyor mu? Plakanızı söyleyin, bakalım.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#varta #efb #startstop #fethiyeakü #akü"
+  },
+  {
+   "slug": "Kutup_Basi_Oksit",
+   "post": {
+    "badge": [
+     "!",
+     "BAKIM",
+     "İPUCU"
+    ],
+    "kicker": "KAPUTU AÇIN, BAKIN",
+    "h1": "BEYAZ-MAVİ TOZ",
+    "h2": "NE ANLAMA GELİR?",
+    "sub": "Oksitlenme <o>|</o> Kötü temas <o>|</o> Zayıf marş",
+    "feats": [
+     [
+      "tools",
+      "TEMİZLİK",
+      "BİZDE ÜCRETSİZ"
+     ],
+     [
+      "gauge",
+      "AKÜ TESTİ",
+      "AYNI ANDA"
+     ]
+    ],
+    "hero": "urun-bosch-s5a.png"
+   },
+   "caption": "Akünüzün kutup başlarında beyaz, yeşilimsi ya da mavi bir toz birikmişse, bu oksitlenmedir. 🔍\n\nOksit, akü ile araç arasındaki teması zayıflatır. Akü dolu olsa bile marş ağır dönebilir, şarj tam olmayabilir.\n\nSebebi çoğu zaman gevşek bir bağlantı ya da yaşlanan bir aküdür.\n\n⚠️ Kendiniz temizleyecekseniz eldiven kullanın, tozu çıplak elle tutmayın.\n\nUğrayın, temizleyelim, aynı anda aküyü de test edelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #araçbakımı #fethiye #oto"
+  },
+  {
+   "slug": "Marin_Kis_Saklama",
+   "post": {
+    "badge": [
+     "MARİN",
+     "KIŞ",
+     "SAKLAMA"
+    ],
+    "kicker": "TEKNE KIŞA GİRERKEN",
+    "h1": "AKÜYÜ",
+    "h2": "UNUTMAYIN",
+    "sub": "Baharda sürpriz yaşamamak için",
+    "rows": [
+     [
+      "TAM ŞARJLA BIRAKIN",
+      "Boş akü kışın kalıcı hasar görür"
+     ],
+     [
+      "ANA ŞALTERİ KAPATIN",
+      "Sintine pompası hariç tüketimi kesin"
+     ],
+     [
+      "AYDA BİR KONTROL",
+      "Voltaja bakın, gerekirse şarj edin"
+     ]
+    ]
+   },
+   "caption": "Sezon bitti, tekne kızağa çekildi ya da limanda bekliyor. Akünüz ise kış boyunca kendi kendine boşalmaya devam ediyor. ⚓🔋\n\nBoşalmış hâlde bekleyen akü sülfatlaşır ve kapasitesini kalıcı olarak kaybeder. Baharda \"akü bitmiş\" sürprizi çoğunlukla buradan gelir.\n\n▪️ Kışa tam şarjla girin\n▪️ Ana şalteri kapatın (sintine pompası gerekiyorsa ona dikkat)\n▪️ Ayda bir voltaja bakın, gerekiyorsa şarj edin\n\nMarş ve servis aküleriniz için kontrol ve değişim bizde.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#marinakü #tekne #fethiyeakü #fethiye #deepcycle"
+  },
+  {
+   "slug": "Lexron_Inverter",
+   "post": {
+    "dealer": [
+     "logo-lexron.png",
+     "SATIŞ NOKTASI"
+    ],
+    "kicker": "AKÜNÜZ VARSA ELEKTRİĞİNİZ VAR",
+    "h1": "NEREDE OLURSANIZ",
+    "h2": "220 VOLT",
+    "sub": "Tam sinüs ve modifiye sinüs <o>|</o> 12V / 24V",
+    "specs": [
+     [
+      "300W",
+      "EN KÜÇÜK"
+     ],
+     [
+      "3000W",
+      "EN BÜYÜK"
+     ],
+     [
+      "12V/24V",
+      "GİRİŞ"
+     ]
+    ],
+    "hero": "urun-lexron-inverter.png"
+   },
+   "caption": "Karavanda, teknede ya da araçta 220V'a ihtiyaç duyduğunuz her an için LEXRON inverter. ⚡\n\n🔹 300W'tan 3000W'a model seçenekleri\n🔹 12V ve 24V giriş\n🔹 Tam sinüs ve modifiye sinüs çeşitleri\n\nBuzdolabı, pompa, laptop gibi hassas cihazlar için tam sinüs; ısıtıcı, lamba gibi basit yükler için modifiye sinüs yeterlidir.\n\nDoğru model, doğru kablo ve sigorta setini birlikte belirleyelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#inverter #karavan #tekne #fethiyeakü #lexron"
+  },
+  {
+   "slug": "Alternator_mu_Aku_mu",
+   "post": {
+    "badge": [
+     "?",
+     "ARIZA",
+     "TESPİTİ"
+    ],
+    "kicker": "ARAÇ YİNE ÇALIŞMADI",
+    "h1": "AKÜ MÜ,",
+    "h2": "ALTERNATÖR MÜ?",
+    "sub": "Yanlış parçayı değiştirmeden önce",
+    "rows": [
+     [
+      "TAKVİYEYLE ÇALIŞIP DEVAM EDİYOR",
+      "Büyük ihtimalle akü"
+     ],
+     [
+      "ÇALIŞIP KISA SÜREDE STOP EDİYOR",
+      "Alternatöre bakılmalı"
+     ],
+     [
+      "YOLDA AKÜ LAMBASI YANIYOR",
+      "Şarj sistemi arızası"
+     ],
+     [
+      "FARLAR GAZLA PARLAYIP SÖNÜYOR",
+      "Alternatör şarj vermiyor olabilir"
+     ]
+    ]
+   },
+   "caption": "Araç çalışmıyor diye aküyü değiştirmek, bazen sorunu çözmez. Çünkü sorun aküyü dolduran alternatörde olabilir. 🔍\n\nKaba bir ayrım:\n▪️ Takviyeyle çalıştı ve sorunsuz devam ediyor → büyük ihtimalle akü\n▪️ Çalıştı ama kısa süre sonra stop etti → alternatöre bakılmalı\n▪️ Yolda gösterge panelinde akü lambası yandı → şarj sistemi\n▪️ Farlar gaza basınca parlayıp rölantide sönüyor → alternatör yeterli şarj vermiyor olabilir\n\nKesin teşhis ölçümle konur. Akü ve şarj sistemi testini birlikte yapıyoruz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#alternatör #akü #fethiyeakü #otoelektrik #oto"
+  },
+  {
+   "slug": "Takviye_Kablosu_Bakir",
+   "post": {
+    "badge": [
+     "%100",
+     "GERÇEK",
+     "BAKIR"
+    ],
+    "kicker": "HER TAKVİYE KABLOSU AYNI DEĞİL",
+    "h1": "İÇİNDE NE VAR,",
+    "h2": "NE KADAR KALIN?",
+    "sub": "İnce kablo ısınır <o>|</o> Aracı çeviremez",
+    "feats": [
+     [
+      "copper",
+      "TAM BAKIR",
+      "KAPLAMA DEĞİL"
+     ],
+     [
+      "section",
+      "YETERLİ",
+      "KESİT (mm²)"
+     ]
+    ],
+    "hero": "urun-takviye-kablo.png"
+   },
+   "caption": "Takviye kablosu, ihtiyacınız olduğu gün ya işinizi görür ya da elinizde ısınıp kalır. 🔌\n\n1️⃣ **İçi gerçekten bakır mı?** Ucuz kabloların çoğu bakır kaplı alüminyumdur. Dıştan aynı görünür, iletkenliği düşüktür.\n\n2️⃣ **Kesiti yeterli mi?** Kutudaki büyük amper yazısına değil, mm² kesite bakın. İnce kablo ısınır, marş dönmez.\n\nAracınıza uygun gerçek bakır takviye kablosu Fethiye Akü'de.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#takviyekablosu #akü #fethiyeakü #bakır #oto"
+  },
+  {
+   "slug": "Aku_Omru_Aliskanliklar",
+   "post": {
+    "badge": [
+     "5",
+     "ÖMÜR",
+     "UZATAN"
+    ],
+    "kicker": "AKÜNÜZ DAHA UZUN YAŞASIN",
+    "h1": "5 KÜÇÜK",
+    "h2": "ALIŞKANLIK",
+    "sub": "Akü ömrünü çoğu zaman kullanım belirler",
+    "rows": [
+     [
+      "KISA YOLLARI AZALTIN",
+      "Akü dolmadan kontak kapanıyor"
+     ],
+     [
+      "MOTOR KAPALIYKEN TÜKETMEYİN",
+      "Radyo, far, şarj aleti"
+     ],
+     [
+      "BAĞLANTILARI SIKI TUTUN",
+      "Gevşek kutup başı şarjı engeller"
+     ],
+     [
+      "MÜMKÜNSE GÖLGEYE PARK",
+      "Sıcak, akünün baş düşmanı"
+     ],
+     [
+      "YILDA BİR TEST ETTİRİN",
+      "Bitmeden önce haber alın"
+     ]
+    ]
+   },
+   "caption": "Aynı marka iki aküden biri 2 yıl, diğeri 6 yıl gidebilir. Farkı çoğu zaman kullanım belirler. 🔋\n\n1️⃣ Sadece kısa yollar yapıyorsanız, haftada bir uzun sürüş ekleyin\n2️⃣ Motor kapalıyken radyo, far, şarj aleti kullanmayın\n3️⃣ Kutup başları sıkı ve temiz olsun\n4️⃣ Mümkünse gölgeye park edin; sıcak, aküyü soğuktan daha çok yıpratır\n5️⃣ Yılda bir test ettirin\n\nTest bizde ücretsiz, 2 dakika sürüyor.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #araçbakımı #fethiye #oto"
+  },
+  {
+   "slug": "Orbus_Elektrikli_Motor",
+   "post": {
+    "dealer": [
+     "logo-orbus.png",
+     "YETKİLİ SATIŞ NOKTASI"
+    ],
+    "kicker": "ELEKTRİKLİ MOTOR VE TRİPORTÖRLER",
+    "h1": "AKÜ DEĞİŞİMİ",
+    "h2": "BİZDE",
+    "sub": "Deep cycle <o>|</o> 12V 24Ah ve diğer ölçüler",
+    "feats": [
+     [
+      "cycle",
+      "DEEP CYCLE",
+      "UZUN ÖMÜR"
+     ],
+     [
+      "tools",
+      "SATIŞ VE",
+      "MONTAJ"
+     ]
+    ],
+    "hero": "urun-orbus-aku.png"
+   },
+   "caption": "Elektrikli motorunuz eskisi kadar gitmiyor mu? Sorun genelde motorda değil, akü grubundadır. 🔋\n\nElektrikli motosiklet, triportör ve bisikletlerde kullanılan aküler deep cycle tiptir; otomobil aküsünden farklıdır.\n\nFethiye Akü olarak Orbus akülerin yetkili satış noktasıyız:\n✅ 12V 24Ah ve diğer ölçüler\n✅ Satış ve montaj\n\n⚠️ Akü grubunu tek tek değil, birlikte yenilemek menzili ve yeni akülerin ömrünü korur.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#elektriklimotor #akü #orbus #fethiyeakü #triportör"
+  },
+  {
+   "slug": "Silecek_Kis",
+   "post": {
+    "badge": [
+     "AEROECO",
+     "SİLECEK",
+     "SERİSİ"
+    ],
+    "dealer": [
+     "logo-bosch.png",
+     "BÖLGE BAYİİ"
+    ],
+    "kicker": "KIŞ YAĞMURU BAŞLADI",
+    "h1": "ÖNÜNÜZÜ",
+    "h2": "NET GÖRÜN",
+    "sub": "İz bırakıyor <o>|</o> Ses yapıyorsa zamanı gelmiştir",
+    "specs": [
+     [
+      "FLAT BLADE",
+      "DÜZ KANAT"
+     ],
+     [
+      "ÇOKLU",
+      "ADAPTÖR"
+     ],
+     [
+      "SESSİZ",
+      "TEMİZ SİLME"
+     ]
+    ],
+    "hero": "urun-bosch-silecek.png"
+   },
+   "caption": "Yağmur yağdığında sileceğiniz camda iz bırakıyor, zıplıyor ya da gıcırdıyorsa değişim zamanı gelmiştir. 🌧️\n\n**BOSCH AEROECO**\n✅ Flat blade teknolojisi, cama eşit basınçla temas eder\n✅ Sessiz ve kararlı çalışır\n✅ Çoklu adaptörle çoğu araca uyar, montaj dakikalar sürer\n\n❄️ Kış ipucu: Buzlu camda sileceği çalıştırmayın, lastiği yırtılır. Önce camı çözün.\n\nAracınızın ölçüsünü söyleyin, uygun takımı seçelim. Montaj bizden.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#bosch #silecek #aeroeco #fethiyeakü #oto"
+  },
+  {
+   "slug": "Aku_Bitme_Isaretleri",
+   "post": {
+    "badge": [
+     "5",
+     "UYARI",
+     "İŞARETİ"
+    ],
+    "kicker": "AKÜ BİRDEN BİTMEZ",
+    "h1": "ÖNCE SİZE",
+    "h2": "SİNYAL VERİR",
+    "sub": "Biri bile varsa geciktirmeyin <o>|</o> Test bizde ücretsiz",
+    "rows": [
+     [
+      "MARŞ AĞIR DÖNÜYOR",
+      "Motor zor uyanıyor"
+     ],
+     [
+      "FARLAR RÖLANTİDE SOLUYOR",
+      "Gaza basınca parlıyorsa"
+     ],
+     [
+      "AKÜ IŞIĞI YANIYOR",
+      "İhmal edilmez"
+     ],
+     [
+      "BİRKAÇ GÜN DURUNCA ÇALIŞMIYOR",
+      "Şarj tutmuyor"
+     ],
+     [
+      "AKÜ 3 YAŞINI GEÇTİ",
+      "Kışa girmeden test ettirin"
+     ]
+    ]
+   },
+   "caption": "Akü bir sabah birden ölmez. Haftalar önce haber verir. 🔋\n\n1️⃣ Marş eskisinden ağır dönüyor\n2️⃣ Farlar rölantide soluk, gaza basınca parlıyor\n3️⃣ Gösterge panelinde akü lambası yanıyor\n4️⃣ Araç birkaç gün durunca çalışmıyor\n5️⃣ Akü 3 yaşını geçti\n\nBiri bile varsa yolda kalmayı beklemeyin. Test bizde ücretsiz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #araçbakımı #fethiye #oto"
+  },
+  {
+   "slug": "Yeni_Yil_Kontrol",
+   "post": {
+    "badge": [
+     "2027",
+     "YENİ YIL",
+     "KONTROLÜ"
+    ],
+    "kicker": "YENİ YILA YOLDA KALMADAN",
+    "h1": "AKÜNÜZÜ",
+    "h2": "BİR TEST EDELİM",
+    "sub": "Kışın ortası <o>|</o> En çok akü biten dönem",
+    "feats": [
+     [
+      "gauge",
+      "ÜCRETSİZ",
+      "AKÜ TESTİ"
+     ],
+     [
+      "pin",
+      "YERİNDE",
+      "DEĞİŞİM"
+     ]
+    ],
+    "hero": "urun-bosch-s5a08.png"
+   },
+   "caption": "Ocak ve şubat, akülerin en çok bittiği aylar. Soğuk sabahlar, kısa günler, açık farlar ve ısıtma bir araya gelir. ❄️🔋\n\nYeni yıla yolda kalmadan girmek için akünüzü bir test ettirin. 2 dakika, ücretsiz.\n\nDeğişim gerekirse yerinde yapıyoruz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
+  },
+  {
+   "slug": "Start_Stop_Neden_Ozel",
+   "post": {
+    "badge": [
+     "A",
+     "START",
+     "STOP"
+    ],
+    "kicker": "ARACINIZDA BU TUŞ VAR MI?",
+    "h1": "DÜZ AKÜ DEĞİL,",
+    "h2": "DOĞRU AKÜ",
+    "sub": "AGM <o>|</o> EFB <o>|</o> Araca özel doğru seçim",
+    "rows": [
+     [
+      "GÜNDE ONLARCA KEZ MARŞ",
+      "Her kırmızı ışıkta motor yeniden çalışır"
+     ],
+     [
+      "MOTOR DURUNCA YÜK AKÜDE",
+      "Klima fanı, ekran, aydınlatma"
+     ],
+     [
+      "DÜZ AKÜ BU YÜKE DAYANMAZ",
+      "Birkaç ayda kapasitesini kaybeder"
+     ]
+    ]
+   },
+   "caption": "Start-stop sistemli araçta motor her kırmızı ışıkta durur ve yeniden çalışır. Motor dururken klima fanı, ekran ve ışıklar aküden beslenir. 🔋\n\nBu, aküyü gün içinde onlarca kez boşaltıp doldurmak demek. Düz akü bu yükü kaldırmaz.\n\n▪️ Aracınız fabrikadan EFB ile geldiyse → EFB veya AGM\n▪️ Fabrikadan AGM ile geldiyse → mutlaka AGM\n\nDoğru tipi plakanızdan bakıp söyleyelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#startstop #agm #efb #fethiyeakü #akü"
+  },
+  {
+   "slug": "_ozel_gun",
+   "not": "Bu gün konular.json > ozel_gunler içeriği yayınlanır."
+  },
+  {
+   "slug": "Yerinde_Aku_Degisimi",
+   "post": {
+    "badge": [
+     "MOBİL",
+     "YERİNDE",
+     "AKÜ SERVİSİ"
+    ],
+    "kicker": "ARACINIZ ÇALIŞMIYOR MU?",
+    "h1": "AKÜNÜZÜ",
+    "h2": "YERİNDE DEĞİŞTİRİYORUZ",
+    "sub": "Fethiye ve çevresi <o>|</o> Bir telefon yeterli",
+    "feats": [
+     [
+      "pin",
+      "BULUNDUĞUNUZ",
+      "YERE GELİYORUZ"
+     ],
+     [
+      "tools",
+      "YERİNDE",
+      "MONTAJ"
+     ]
+    ],
+    "hero": "urun-procharge-efb70.png"
+   },
+   "caption": "Kontağı çevirdiniz, ses yok. Aracı çektirmenize gerek yok. 🔋\n\nBulunduğunuz yere geliyor, akünüzü test ediyor, gerekiyorsa yerinde değiştiriyoruz. Hafıza koruyucu ile çalışıyoruz, aracınızın ayarları silinmez.\n\n📍 Fethiye ve çevresi\n☎️ 0850 259 00 48\n\n#yerindeakü #akü #fethiyeakü #fethiye #oto"
+  },
+  {
+   "slug": "Hurda_Aku",
+   "post": {
+    "badge": [
+     "♻",
+     "GERİ",
+     "DÖNÜŞÜM"
+    ],
+    "kicker": "ESKİ AKÜYÜ ÇÖPE ATMAYIN",
+    "h1": "HURDA AKÜNÜZ",
+    "h2": "DEĞERİNDE ALINIR",
+    "sub": "Kurşun ve asit doğaya karışmasın",
+    "feats": [
+     [
+      "cycle",
+      "GERİ",
+      "KAZANIM"
+     ],
+     [
+      "shield",
+      "DOĞRU",
+      "BERTARAF"
+     ]
+    ],
+    "hero": "urun-bosch-s5a.png"
+   },
+   "caption": "Eski aküyü garajda bekletmeyin, çöpe hiç atmayın. ♻️\n\nAkü, kurşun ve sülfürik asit içerir. Toprağa ve suya karışırsa ciddi kirlilik yaratır. Doğru toplandığında ise kurşunun büyük kısmı geri kazanılır.\n\nAkü değişiminde eski akünüzü değerinde alıyoruz; elinizde değişim yapılmamış hurda akü varsa onu da getirebilirsiniz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#hurdaakü #geridönüşüm #fethiyeakü #fethiye #akü"
+  },
+  {
+   "slug": "Marin_Mars_Servis",
+   "post": {
+    "badge": [
+     "MARİN",
+     "TEKNE &",
+     "KARAVAN"
+    ],
+    "kicker": "TEKNEDE İKİ FARKLI GÖREV VAR",
+    "h1": "MARŞ AKÜSÜ MÜ,",
+    "h2": "SERVİS AKÜSÜ MÜ?",
+    "sub": "Aynı görünür <o>|</o> Aynı iş için üretilmez",
+    "rows": [
+     [
+      "MARŞ AKÜSÜ",
+      "Kısa sürede yüksek akım, motoru çalıştırır"
+     ],
+     [
+      "SERVİS (DEEP CYCLE) AKÜSÜ",
+      "Uzun süre sabit akım: buzdolabı, ışık, pompa"
+     ],
+     [
+      "EN SIK HATA",
+      "Marş aküsünü servis aküsü olarak kullanmak"
+     ]
+    ]
+   },
+   "caption": "Teknenizde iki akü var ve ikisi aynı işi yapmıyor. ⚓🔋\n\n**Marş aküsü** motoru döndürmek için birkaç saniyede yüksek akım verir. Derin boşalmayı sevmez.\n\n**Servis (deep cycle) aküsü** buzdolabını, ışıkları, pompaları saatlerce besler. Derin boşalıp tekrar dolmak üzere tasarlanmıştır.\n\nMarş aküsünü servis aküsü olarak kullanmak, bir sezon bile dayanmaz.\n\nTeknenize uygun tip ve kapasiteyi birlikte belirleyelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#marinakü #deepcycle #tekne #fethiyeakü #akü"
+  },
+  {
+   "slug": "Takviye_Cihazi_Bakimi",
+   "post": {
+    "badge": [
+     "!",
+     "SOĞUKTA",
+     "DİKKAT"
+    ],
+    "kicker": "TAKVİYE CİHAZINIZ VAR MI?",
+    "h1": "O DA",
+    "h2": "ŞARJ İSTER",
+    "sub": "İhtiyaç anında boş çıkmasın",
+    "rows": [
+     [
+      "2–3 AYDA BİR ŞARJ EDİN",
+      "Kullanmasanız da kendi kendine boşalır"
+     ],
+     [
+      "AŞIRI SICAK VE SOĞUKTAN KORUYUN",
+      "Yazın torpido, kışın dış bagaj"
+     ],
+     [
+      "KULLANDIKTAN SONRA HEMEN DOLDURUN",
+      "Bir sonraki sefere hazır olsun"
+     ]
+    ]
+   },
+   "caption": "Bagajınızda takviye cihazı var, harika. Peki en son ne zaman şarj ettiniz? 🔋\n\nBu cihazların içinde de batarya var ve kullanılmasa da zamanla boşalır. İhtiyaç anında boş çıkarsa hiçbir işe yaramaz.\n\n▪️ 2–3 ayda bir tam şarj edin\n▪️ Yaz güneşinde torpidoda, aşırı soğukta da uzun süre bırakmayın\n▪️ Her kullanımdan sonra hemen doldurun\n\nCihazınız yoksa, motor hacminize uygun modeli birlikte seçelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#jumpstarter #takviye #fethiyeakü #kış #oto"
+  },
+  {
+   "slug": "Ucretsiz_Aku_Testi",
+   "post": {
+    "badge": [
+     "12V",
+     "ÜCRETSİZ",
+     "AKÜ TESTİ"
+    ],
+    "kicker": "YOLDA KALMADAN ÖNCE",
+    "h1": "AKÜNÜZ HÂLÂ",
+    "h2": "SAĞLAM MI?",
+    "sub": "Dijital test <o>|</o> Anında sonuç <o>|</o> Ücretsiz",
+    "feats": [
+     [
+      "gauge",
+      "DİJİTAL",
+      "AKÜ ANALİZİ"
+     ],
+     [
+      "clock",
+      "2 DAKİKADA",
+      "SONUÇ"
+     ]
+    ],
+    "hero": "urun-varta-n70-efb.png"
+   },
+   "caption": "Akünüz yolda bırakmadan önce haber verir mi? Çoğu zaman vermez. 🔋\n\nAkünüzü dijital test cihazıyla ölçüyoruz: gerçek voltaj, marş gücü ve şarj durumu 2 dakikada ekranda. Sağlamsa sağlam deriz, satış yapmayız.\n\nUğrayın, ölçelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #ücretsiztest #fethiye #oto"
+  },
+  {
+   "slug": "Karavan_Kis",
+   "post": {
+    "badge": [
+     "KARAVAN",
+     "KIŞ",
+     "HAZIRLIĞI"
+    ],
+    "kicker": "KARAVAN KIŞI BEKLİYORSA",
+    "h1": "AKÜLERİ",
+    "h2": "BOŞ BIRAKMAYIN",
+    "sub": "Servis aküsü boş beklerse kapasite kaybeder",
+    "rows": [
+     [
+      "SEZON SONU TAM ŞARJ",
+      "Kışa dolu girin"
+     ],
+     [
+      "TÜKETİCİLERİ KESİN",
+      "Ana şalter, buzdolabı, kontrol paneli"
+     ],
+     [
+      "AYDA BİR BAKIN",
+      "Voltaj düştüyse şarj edin"
+     ]
+    ]
+   },
+   "caption": "Karavanınız kış boyunca park hâlinde mi? Servis akülerinizi boş bırakmayın. 🚐🔋\n\nBoşalmış hâlde bekleyen akü kapasitesini kalıcı olarak kaybeder. Baharda yola çıkarken buzdolabının çalışmaması genelde buradan gelir.\n\n▪️ Sezon sonunda aküleri tam doldurun\n▪️ Ana şalteri kapatın, kontrol panelinin bile tüketimini kesin\n▪️ Ayda bir voltaja bakın\n\nServis aküsü, inverter ve kablo setinde yardımcı oluruz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#karavan #servisaküsü #fethiyeakü #deepcycle #fethiye"
+  },
+  {
+   "slug": "Hafiza_Koruyucu",
+   "post": {
+    "badge": [
+     "!",
+     "USTA",
+     "DETAYI"
+    ],
+    "kicker": "AKÜ DEĞİŞİMİNDE ATLANAN ADIM",
+    "h1": "AYARLARINIZ",
+    "h2": "SİLİNMESİN",
+    "sub": "Hafıza koruyucu <o>|</o> Her değişimde",
+    "feats": [
+     [
+      "shield",
+      "AYARLAR",
+      "KORUNUR"
+     ],
+     [
+      "tools",
+      "DOĞRU",
+      "SÖKME SIRASI"
+     ]
+    ],
+    "hero": "urun-bosch-s5a08.png"
+   },
+   "caption": "Akü değişiminden sonra radyo kod istiyor, saat sıfırlanmış, camlar otomatik kapanmıyor mu? 🔧\n\nBunun sebebi değişim sırasında aracın elektriğinin tamamen kesilmesi. Biz her değişimde hafıza koruyucu bağlıyoruz; araç değişim boyunca beslenmeye devam eder, ayarlarınız silinmez.\n\nBir de sıra önemli: sökerken önce eksi (−), takarken önce artı (+).\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #hafızakoruyucu #araçbakımı #oto"
+  },
+  {
+   "slug": "Inverter_Sinus_Farki",
+   "post": {
+    "dealer": [
+     "logo-lexron.png",
+     "SATIŞ NOKTASI"
+    ],
+    "kicker": "İNVERTER ALMADAN ÖNCE",
+    "h1": "TAM SİNÜS MÜ,",
+    "h2": "MODİFİYE Mİ?",
+    "sub": "Cihazınıza göre seçin",
+    "rows": [
+     [
+      "TAM SİNÜS",
+      "Buzdolabı, pompa, laptop, TV, hassas elektronik"
+     ],
+     [
+      "MODİFİYE SİNÜS",
+      "Isıtıcı, lamba, şarj aleti, basit aletler"
+     ],
+     [
+      "SÜREKLİ GÜCE BAKIN",
+      "Kutudaki büyük rakam çoğu zaman anlık tepe güçtür"
+     ]
+    ]
+   },
+   "caption": "İnverter alırken ilk soru: tam sinüs mü, modifiye sinüs mü? ⚡\n\n**Tam sinüs** şebeke elektriği kalitesinde çıkış verir. Kompresörlü buzdolabı, pompa, laptop, TV ve hassas elektronik için gerekir.\n\n**Modifiye sinüs** daha ekonomiktir. Isıtıcı, lamba, şarj aleti gibi basit yüklerde sorunsuz çalışır; hassas cihazlarda ısınmaya yol açabilir.\n\nBir de kutudaki büyük rakama değil, sürekli (nominal) güce bakın.\n\nLexron inverterlerde 300W–3000W, 12V ve 24V seçenekler bizde.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#inverter #lexron #karavan #fethiyeakü #tekne"
+  },
+  {
+   "slug": "Kisa_Yol_Aku",
+   "post": {
+    "badge": [
+     "5 KM",
+     "KISA",
+     "YOL"
+    ],
+    "kicker": "SADECE ŞEHİR İÇİ Mİ KULLANIYORSUNUZ?",
+    "h1": "AKÜ HİÇ",
+    "h2": "DOLMUYOR OLABİLİR",
+    "sub": "Marşın harcadığını kısa yol geri koyamaz",
+    "feats": [
+     [
+      "clock",
+      "HAFTADA BİR",
+      "UZUN SÜRÜŞ"
+     ],
+     [
+      "gauge",
+      "ÜCRETSİZ",
+      "AKÜ TESTİ"
+     ]
+    ],
+    "hero": "urun-procharge-aku.png"
+   },
+   "caption": "Evden işe 5 dakika, işten markete 5 dakika... Akünüz bu düzende hiç tam dolmuyor olabilir. 🔋\n\nHer marşta aküden ciddi bir enerji çekilir. Alternatörün bunu geri koyması için motorun bir süre çalışması gerekir. Kısa yollarda kontak, akü dolmadan kapanır. Kışın far, silecek ve ısıtma da devreye girince açık büyür.\n\nÇözüm basit: haftada bir, en az yarım saatlik bir sürüş.\n\nAkünüzün durumunu merak ediyorsanız test bizde ücretsiz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kısayol #fethiye #oto"
+  }
+ ],
+ "ozel_gun_icerik": {
+  "yilbasi": {
+   "post": {
+    "kicker": "FETHİYE AKÜ AİLESİ OLARAK",
+    "h1": "MUTLU",
+    "h2": "YILLAR",
+    "sub": "Yeni yılda yolunuz açık, aküleriniz dolu olsun <o>|</o> 2027"
+   },
+   "caption": "2027'nin size ve sevdiklerinize sağlık, huzur ve bereket getirmesini dileriz. 🎉\n\nYeni yılda yolunuz açık, aküleriniz dolu olsun.\n\nFethiye Akü ailesi\n\n#mutluyıllar #2027 #fethiyeakü #fethiye"
+  }
+ }
+}
