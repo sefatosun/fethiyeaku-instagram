@@ -57,6 +57,17 @@ def asset_koyu(name, renk=(18, 32, 58)):
     return 'data:image/png;base64,' + _b64(buf.getvalue())
 
 
+def asset_kirp(name):
+    """Ürün görselinin şeffaf kenarlarını kırpar (ürün kadrajı dolsun)."""
+    from PIL import Image
+    im = Image.open(A / name).convert('RGBA')
+    bb = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+    if bb:
+        im = im.crop(bb)
+    buf = io.BytesIO(); im.save(buf, 'PNG')
+    return 'data:image/png;base64,' + _b64(buf.getvalue())
+
+
 def oran(name):
     from PIL import Image
     im = Image.open(A / name)
@@ -300,76 +311,242 @@ TEMALAR = {
 TEMA_SIRASI = ['gece', 'gunbatimi', 'nane', 'turuncu', 'mor', 'bordo', 'gokyuzu', 'krem']
 
 
-def reels_html(d):
-    """d: tema, kanca, kanca2, kanca_sahne, adimlar[[baslik, metin, sahne] x3], son, son_sahne
-    Zaman çizelgesi (15 sn): 0-3 kanca | 3-6, 6-9, 9-12 adımlar | 12-15 kapanış."""
+def _sh(ad):
     from sahneler import SAHNE
+    return SAHNE[ad]().replace('<svg ', "<svg width='100%' height='100%' ")
+
+
+ETIKET = {'mit': 'MİT Mİ, GERÇEK Mİ?', 'tahmin': 'TAHMİN ET', 'rakam': 'SAYILARLA AKÜ',
+          'vitrin': 'VİTRİN', 'hizmet': 'FETHİYE AKÜ SERVİS'}
+
+
+def _kapanis(d, t0, koyu):
+    ic = ('<div class="cond up k1" style="font-size:calc(var(--f)*104px)">%s</div>'
+          '<div class="am" style="margin-top:28px">🔖 Kaydet &nbsp;·&nbsp; 📤 Paylaş</div>'
+          '<div class="telk">%s<span>%s</span></div>' % (o(d.get('son', 'Ücretsiz akü testi <o>2 dakika</o>')), tel_svg(54, '#fff'), TEL))
+    return dict(m=ic, g=_sh(d.get('son_sahne', 'usta_aku')), t0=t0, t1=15.0)
+
+
+def _seg_adim(d):
+    seg = [dict(m='<div class="cond up k1">%s</div><div class="cond up k2">%s</div>' % (o(d['kanca']), o(d.get('kanca2', ''))),
+                g=_sh(d.get('kanca_sahne', 'kis_gece')), t0=0.0, t1=3.0)]
+    for i, a in enumerate(d['adimlar'][:3]):
+        sh = a[2] if len(a) > 2 else d.get('kanca_sahne', 'kis_gece')
+        seg.append(dict(m='<div class="satir"><div class="cond no">%d</div><div class="cond up ab">%s</div></div>'
+                          '<div class="am">%s</div>' % (i + 1, o(a[0]), o(a[1])),
+                        g=_sh(sh), t0=3.0 + 3 * i, t1=6.0 + 3 * i))
+    return seg
+
+
+def _seg_mit(d):
+    mit = d['hukum'].upper().startswith('M')
+    renk = '#ff4d4d' if mit else '#3ddc84'
+    damga = ('<div class="damga" style="color:%s;border-color:%s">%s %s</div>'
+             % (renk, renk, '✕' if mit else '✓', 'MİT' if mit else 'GERÇEK'))
+    return [
+        dict(m='<div class="cond tirnak">“</div><div class="cond up k1" style="font-size:calc(var(--f)*96px)">%s</div>'
+               '<div class="am" style="margin-top:26px">Sence? 🤔</div>' % o(d['iddia']),
+             g=_sh(d.get('kanca_sahne', 'soru_aku')), t0=0.0, t1=4.0, gir='asagi'),
+        dict(m='%s<div class="cond up ab" style="margin-top:44px">%s</div>' % (damga, o(d['aciklama_baslik'])),
+             g=_sh(d.get('hukum_sahne', d.get('kanca_sahne', 'soru_aku'))), t0=4.0, t1=8.0, gir='buyu'),
+        dict(m='<div class="cond up ab">%s</div><div class="am">%s</div>' % (o(d.get('detay_baslik', 'Peki neden?')), o(d['aciklama'])),
+             g=_sh(d.get('aciklama_sahne', 'usta_aku')), t0=8.0, t1=12.0),
+    ]
+
+
+def _seg_rakam(d):
+    sayi = d['sayi']
+    ond = int(d.get('ondalik', 0))
+    return [
+        dict(m='<div class="cond up k1">%s</div><div class="cond up k2">%s</div>' % (o(d['kanca']), o(d.get('kanca2', ''))),
+             g=_sh(d.get('kanca_sahne', 'soru_aku')), t0=0.0, t1=3.0, gir='asagi'),
+        dict(m='<div class="dev cond"><span>%s</span><span data-sayi="%s" data-ondalik="%d" data-t0="3.3" data-t1="5.6">0</span>'
+               '<span class="birim">%s</span></div><div class="cond up ab" style="margin-top:10px">%s</div>'
+               % (d.get('on', ''), sayi, ond, d.get('birim', ''), o(d['etiket'])),
+             g=_sh(d.get('rakam_sahne', 'aku_ic')), t0=3.0, t1=8.0, gir='buyu'),
+        dict(m='<div class="cond up ab">%s</div><div class="am">%s</div>' % (o(d.get('detay_baslik', 'Ne demek?')), o(d['aciklama'])),
+             g=_sh(d.get('aciklama_sahne', 'usta_aku')), t0=8.0, t1=12.0),
+    ]
+
+
+def _kart(k, x):
+    if x.get('sahne'):
+        ic = '<div class="kg">%s</div>' % _sh(x['sahne'])
+    elif x.get('gorsel'):
+        ic = '<div class="kg"><img src="%s"></div>' % asset(x['gorsel'])
+    else:
+        ic = ('<div class="kg"><div class="cond up" style="font-size:84px;font-weight:800;color:#12203a;text-align:center;'
+              'line-height:.95">%s</div></div>' % o(x['metin']))
+    return '<div class="kart"><div class="harf cond">%s</div>%s<div class="ket">%s</div></div>' % (k, ic, x.get('etiket', ''))
+
+
+def _seg_tahmin(d):
+    ab = '<div class="ab2">%s%s</div><div class="geri cond"><span>3</span><span>2</span><span>1</span></div>' % (
+        _kart('A', d['a']), _kart('B', d['b']))
+    return [
+        dict(m='<div class="cond up k1" style="font-size:calc(var(--f)*100px)">%s</div>' % o(d['soru']),
+             g=_sh(d.get('kanca_sahne', 'soru_aku')), t0=0.0, t1=3.5, gir='asagi'),
+        dict(m='<div class="cond up ab">%s</div><div class="am">%s</div>' % (o(d.get('soru_kisa', d['soru'])), o(d.get('ipucu', 'A mı, B mi? Süren başladı!'))),
+             g=ab, t0=3.5, t1=11.0, gir='buyu', ham=True),
+    ]
+
+
+def _seg_vitrin(d):
+    r = oran(d['marka_logo'])
+    chips = ''.join('<span class="chip cond" style="animation:pop .45s %.2fs both cubic-bezier(.2,.9,.3,1.3)">%s</span>'
+                    % (4.2 + .45 * i, c) for i, c in enumerate(d.get('chips', [])))
+    urun = ('<div class="urun"><img class="ui" src="%s"><div class="mlogo"><img src="%s" style="height:60px;width:%dpx"></div></div>'
+            % (asset_kirp(d['urun']), asset_koyu(d['marka_logo']), int(60 * r)))
+    return [
+        dict(m='<div class="cond up k1">%s</div><div class="cond up k2">%s</div>' % (o(d['kanca']), o(d.get('kanca2', ''))),
+             g=_sh(d.get('kanca_sahne', 'soru_aku')), t0=0.0, t1=3.0),
+        dict(m='<div class="ust up">%s</div><div class="cond up k1" style="font-size:calc(var(--f)*112px)">%s</div>'
+               '<div class="am" style="margin-top:14px">%s</div><div class="chips">%s</div>'
+               % (o(d.get('ust', '')), d['ad'], o(d.get('alt', '')), chips),
+             g=urun, t0=3.0, t1=9.0, gir='buyu', ham=True),
+        dict(m='<div class="cond up ab">%s</div><div class="am">%s</div>' % (o(d.get('neden_baslik', 'Kimin için?')), o(d['neden'])),
+             g=_sh(d.get('neden_sahne', 'usta_aku')), t0=9.0, t1=12.0),
+    ]
+
+
+def _seg_hizmet(d):
+    md = ''.join('<div class="md" style="animation:gir .4s %.2fs both"><span class="tik" style="animation:tik .35s %.2fs both">✓</span>%s</div>'
+                 % (3.6 + 1.6 * i, 4.0 + 1.6 * i, o(m)) for i, m in enumerate(d['maddeler'][:5]))
+    return [
+        dict(m='<div class="cond up k1">%s</div><div class="cond up k2">%s</div>' % (o(d['kanca']), o(d.get('kanca2', ''))),
+             g=_sh(d.get('kanca_sahne', 'usta_aku')), t0=0.0, t1=3.0, gir='asagi'),
+        dict(m='<div class="cond up ab" style="margin-bottom:20px">%s</div>%s' % (o(d['baslik']), md),
+             g=_sh(d.get('liste_sahne', 'kontrol_listesi')), t0=3.0, t1=12.0),
+    ]
+
+
+SEG = {'reels': _seg_adim, 'mit': _seg_mit, 'rakam': _seg_rakam, 'tahmin': _seg_tahmin,
+       'vitrin': _seg_vitrin, 'hizmet': _seg_hizmet}
+
+# Her formatta kontrol edilecek anlar (ms) — kılavuz bu kareleri açıp bakar.
+KONTROL = {'reels': [1500, 4700, 7700, 10700, 13900], 'mit': [2000, 6000, 10000, 13900],
+           'rakam': [1500, 6500, 10000, 13900], 'tahmin': [2000, 6000, 9300, 13900],
+           'vitrin': [1500, 6500, 10500, 13900], 'hizmet': [1500, 11000, 13900]}
+
+_JS = r"""
+function fit(){document.body.classList.add('olc');document.querySelectorAll('.mk').forEach(function(m){var f=1;m.style.setProperty('--f',f);
+ while((m.scrollHeight>540||m.scrollWidth>m.clientWidth+2)&&f>.42){f-=.03;m.style.setProperty('--f',f)}});
+ document.body.classList.remove('olc');}
+window.zaman=function(t){document.querySelectorAll('[data-sayi]').forEach(function(e){
+ var a=+e.dataset.t0*1000,b=+e.dataset.t1*1000,v=+e.dataset.sayi,dc=+(e.dataset.ondalik||0);
+ var p=Math.min(1,Math.max(0,(t-a)/(b-a)));p=1-Math.pow(1-p,3);
+ e.textContent=(v*p).toLocaleString('tr-TR',{minimumFractionDigits:dc,maximumFractionDigits:dc});});};
+document.fonts.ready.then(function(){fit();window.zaman(0);window.__hazir=true;});
+"""
+
+
+def reels_html(d, fmt='reels'):
+    """Tüm video formatları için ortak 15 sn'lik çerçeve.
+    fmt: reels | mit | rakam | tahmin | vitrin | hizmet  (alanlar: takvim.json ve KILAVUZ.md)"""
     W, H = 1080, 1920
     z1, z2, ac, yz, koyu = TEMALAR[d.get('tema', 'gece')]
     logo = asset_koyu('logo-fethiyeaku.png') if koyu else asset('logo-fethiyeaku.png')
     alt = 'rgba(18,32,58,.78)' if koyu else 'rgba(255,255,255,.86)'
-
-    def sahne(ad):
-        return SAHNE[ad]().replace('<svg ', "<svg width='100%' height='100%' ")
-
-    seg = []
-    # kanca
-    seg.append(('<div class="metin"><div class="cond up k1">%s</div><div class="cond up k2">%s</div></div>'
-                % (o(d['kanca']), o(d['kanca2'])), d.get('kanca_sahne', 'kis_gece'), 0.0, 3.0))
-    for i, a in enumerate(d['adimlar'][:3]):
-        b, m = a[0], a[1]
-        sh = a[2] if len(a) > 2 else d.get('kanca_sahne', 'kis_gece')
-        seg.append(('<div class="metin"><div class="satir"><div class="cond no">%d</div>'
-                    '<div class="cond up ab">%s</div></div><div class="am">%s</div></div>' % (i + 1, o(b), o(m)),
-                    sh, 3.0 + 3 * i, 6.0 + 3 * i))
-    seg.append(('<div class="metin"><div class="cond up k1" style="font-size:104px">%s</div>'
-                '<div class="am" style="margin-top:28px">🔖 Kaydet &nbsp;·&nbsp; 📤 Paylaş</div>'
-                '<div class="telk">%s<span>%s</span></div></div>' % (o(d['son']), tel_svg(54, '#fff' if not koyu else '#fff'), TEL),
-                d.get('son_sahne', 'usta_aku'), 12.0, 15.0))
-
+    seg = SEG[fmt](d)
+    seg.append(_kapanis(d, seg[-1]['t1'], koyu))
+    if fmt == 'tahmin':
+        seg[-1]['m'] = ('<div class="cond up k1" style="font-size:calc(var(--f)*100px)">Cevabını <o>yorumlara</o> yaz 👇</div>'
+                        '<div class="am" style="margin-top:24px">Doğru cevap yarın burada. Kaydet, kaçırma!</div>'
+                        '<div class="telk">%s<span>%s</span></div>' % (tel_svg(54, '#fff'), TEL)).replace('<o>', '<span class="or">').replace('</o>', '</span>')
+    GIR = {'sag': 'gir', 'asagi': 'dus', 'buyu': 'buyu'}
     parca = ''
-    for i, (ic, sh, t0, t1) in enumerate(seg):
+    for i, s in enumerate(seg):
         son = i == len(seg) - 1
-        anim_m = 'gir .55s %.2fs both cubic-bezier(.2,.9,.3,1.15)' % (t0 + (0 if i == 0 else 0.05))
-        anim_s = 'pop .7s %.2fs both cubic-bezier(.2,.9,.3,1.2), yuz 2.4s %.2fs ease-in-out infinite' % (t0 + .15, t0 + .85)
+        t0, t1 = s['t0'], s['t1']
+        anim_m = '%s .55s %.2fs both cubic-bezier(.2,.9,.3,1.15)' % (GIR[s.get('gir', 'sag')], t0 + (0 if i == 0 else .05))
+        anim_s = 'pop .7s %.2fs both cubic-bezier(.2,.9,.3,1.2)' % (t0 + .15)
+        if not s.get('ham'):
+            anim_s += ', yuz 2.4s %.2fs ease-in-out infinite' % (t0 + .85)
         if not son:
             anim_m += ', cik .35s %.2fs forwards' % (t1 - .35)
             anim_s += ', cik2 .35s %.2fs forwards' % (t1 - .35)
+        g = s['g'] if s.get('ham') else '<div class="sh">%s</div>' % s['g']
         parca += ('<div class="seg"><div class="mk" style="animation:%s">%s</div>'
-                  '<div class="sk" style="animation:%s"><div class="sh">%s</div></div></div>'
-                  % (anim_m, ic, anim_s, sahne(sh)))
-
+                  '<div class="sk" style="animation:%s">%s</div></div>' % (anim_m, s['m'], anim_s, g))
+    et = d.get('rozet') or ETIKET.get(fmt)
+    etk = '<div class="etk">%s</div>' % et if et else ''
     css = """
 :root{--ac:%(ac)s;--yz:%(yz)s}
 .or{color:var(--ac)}
 @keyframes cizgi{from{transform:translateY(0)}to{transform:translateY(240px)}}
 @keyframes gir{from{transform:translateX(105%%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes dus{from{transform:translateY(-120px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes buyu{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes cik{to{transform:translateX(-105%%);opacity:0}}
 @keyframes pop{from{transform:scale(.82) translateY(60px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 @keyframes cik2{to{transform:scale(.9) translateY(40px);opacity:0}}
 @keyframes yuz{0%%,100%%{translate:0 0}50%%{translate:0 -16px}}
 @keyframes bar{from{width:0}to{width:100%%}}
 @keyframes nabiz{0%%,100%%{transform:scale(1)}50%%{transform:scale(1.05)}}
+@keyframes damga{0%%{transform:scale(3) rotate(-14deg);opacity:0}60%%{transform:scale(.92) rotate(-6deg);opacity:1}100%%{transform:scale(1) rotate(-6deg);opacity:1}}
+@keyframes tik{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes say{0%%{transform:scale(2.2);opacity:0}25%%{transform:scale(1);opacity:1}80%%{opacity:1}100%%{transform:scale(.7);opacity:0}}
+@keyframes kay{0%%{transform:translate(0,0)}100%%{transform:translate(60px,-80px)}}
+.olc *{animation:none!important}
 .bg{position:absolute;inset:0;background:linear-gradient(170deg,%(z1)s,%(z2)s)}
 .st{position:absolute;inset:-300px;opacity:.06;background:repeating-linear-gradient(135deg,%(yz)s 0 4px,transparent 4px 120px);
   animation:cizgi 15s linear both}
+.blob{position:absolute;border-radius:50%%;filter:blur(70px);animation:kay 15s linear both}
 .ilerleme{position:absolute;left:0;top:0;height:12px;background:var(--ac);animation:bar 15s linear both;z-index:5}
 .logo{position:absolute;left:90px;top:96px;height:110px;z-index:5}
+.etk{position:absolute;right:90px;top:124px;z-index:5;background:var(--ac);color:%(etr)s;font-weight:700;letter-spacing:4px;
+  font-size:26px;padding:14px 26px;border-radius:999px}
 .seg{position:absolute;inset:0}
-.mk{position:absolute;left:90px;right:150px;top:290px}
+.mk{position:absolute;left:90px;right:120px;top:290px;--f:1}
 .sk{position:absolute;left:70px;right:70px;top:860px;height:760px}
 .sh{width:100%%;height:100%%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
-.k1{font-size:118px;font-weight:800;color:var(--yz);line-height:.95}
-.k2{font-size:118px;font-weight:800;color:var(--ac);line-height:.95;margin-top:8px}
+.k1{font-size:calc(var(--f)*118px);font-weight:800;color:var(--yz);line-height:.95}
+.k2{font-size:calc(var(--f)*118px);font-weight:800;color:var(--ac);line-height:.95;margin-top:8px}
 .satir{display:flex;align-items:flex-end;gap:26px}
-.no{font-size:220px;font-weight:800;color:var(--ac);line-height:.78}
-.ab{font-size:86px;font-weight:800;color:var(--yz);line-height:.95;padding-bottom:6px}
-.am{font-size:44px;color:%(alt)s;font-weight:500;line-height:1.32;margin-top:26px}
-.telk{display:inline-flex;align-items:center;gap:16px;margin-top:40px;background:var(--ac);color:#fff;border-radius:24px;
+.no{font-size:calc(var(--f)*220px);font-weight:800;color:var(--ac);line-height:.78}
+.ab{font-size:calc(var(--f)*86px);font-weight:800;color:var(--yz);line-height:.95;padding-bottom:6px}
+.am{font-size:calc(var(--f)*44px);color:%(alt)s;font-weight:500;line-height:1.32;margin-top:26px}
+.telk{display:inline-flex;align-items:center;gap:16px;margin-top:40px;background:var(--ac);color:%(etr)s;border-radius:24px;
   padding:22px 36px;font-size:54px;font-weight:700;letter-spacing:2px;animation:nabiz 1s 13s infinite}
-""" % dict(ac=ac, yz=yz, z1=z1, z2=z2, alt=alt)
-    govde = ('<div class="bg"></div><div class="st"></div><div class="ilerleme"></div>'
-             '<img class="logo" src="%s">%s' % (logo, parca))
+.tirnak{font-size:240px;line-height:.55;height:100px;color:var(--ac);font-weight:800}
+.damga{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:calc(var(--f)*170px);letter-spacing:6px;
+  border:12px solid;border-radius:30px;padding:0 44px;background:rgba(255,255,255,.08);animation:damga .6s 4.35s both cubic-bezier(.3,1.4,.5,1)}
+.dev{font-size:calc(var(--f)*300px);font-weight:800;color:var(--ac);line-height:.85;letter-spacing:-4px;display:flex;align-items:baseline}
+.birim{font-size:.36em;margin-left:18px;color:var(--yz);letter-spacing:0}
+.ab2{display:flex;gap:40px;height:100%%;padding-top:10px}
+.kart{flex:1 1 0;min-width:0;background:#fff;border-radius:40px;position:relative;display:flex;flex-direction:column;padding:70px 26px 30px;
+  box-shadow:0 30px 50px rgba(0,0,0,.3)}
+.kart:nth-child(1){animation:gir .5s 3.7s both}
+.kart:nth-child(2){animation:gir .5s 4.1s both}
+.harf{position:absolute;top:-46px;left:50%%;transform:translateX(-50%%);width:104px;height:104px;border-radius:50%%;background:var(--ac);
+  color:#fff;font-weight:800;font-size:64px;display:flex;align-items:center;justify-content:center;border:8px solid #fff}
+.kg{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.kg img{max-width:100%%;max-height:100%%;object-fit:contain}
+.kg svg{width:100%%;height:auto}
+.ket{font-size:38px;font-weight:700;color:#12203a;text-align:center;margin-top:16px;line-height:1.15}
+.geri{position:absolute;left:50%%;top:50%%;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none}
+.geri span{position:absolute;inset:0;border-radius:50%%;background:#12203a;color:#fff;border:10px solid var(--ac);
+  font-size:130px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0}
+.geri span:nth-child(1){animation:say 1s 7.6s both}
+.geri span:nth-child(2){animation:say 1s 8.6s both}
+.geri span:nth-child(3){animation:say 1s 9.6s both}
+.ust{font-weight:700;letter-spacing:5px;font-size:28px;color:var(--ac);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.chip{background:var(--ac);color:%(etr)s;border-radius:999px;padding:12px 28px;font-weight:800;font-size:calc(var(--f)*42px);letter-spacing:1px}
+.urun{position:relative;height:100%%;display:flex;align-items:center;justify-content:center}
+.urun:before{content:'';position:absolute;width:640px;height:640px;border-radius:50%%;background:rgba(255,255,255,.14)}
+.ui{position:relative;max-width:86%%;max-height:80%%;min-width:62%%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
+.mlogo{position:absolute;right:30px;top:20px;background:#fff;border-radius:18px;padding:16px 24px;display:flex;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);animation:pop .5s 3.9s both}
+.md{display:flex;align-items:center;gap:22px;font-size:calc(var(--f)*48px);font-weight:600;color:var(--yz);margin-top:18px}
+.tik{flex:none;width:62px;height:62px;border-radius:50%%;background:var(--ac);color:%(etr)s;display:flex;align-items:center;
+  justify-content:center;font-size:36px;font-weight:800}
+""" % dict(ac=ac, yz=yz, z1=z1, z2=z2, alt=alt, etr='#12203a' if ac in ('#FDE047', '#ffd23f') else '#ffffff')
+    bc = 'rgba(242,137,47,.16)' if koyu else 'rgba(255,255,255,.09)'
+    blobs = ('<div class="blob" style="left:-120px;top:520px;width:520px;height:520px;background:%s"></div>'
+             '<div class="blob" style="right:-160px;top:1280px;width:600px;height:600px;background:%s"></div>' % (bc, bc))
+    govde = ('<div class="bg"></div>%s<div class="st"></div><div class="ilerleme"></div>'
+             '<img class="logo" src="%s">%s%s<script>%s</script>' % (blobs, logo, etk, parca, _JS))
     return sayfa(W, H, govde, css, z1)
 
 
@@ -385,21 +562,21 @@ ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe',
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=['--force-color-profile=srgb', '--font-render-hinting=none'])
     pg = b.new_page(viewport={'width': 1080, 'height': 1920}, device_scale_factor=1)
-    pg.goto('file://' + html); pg.wait_for_timeout(800)
+    pg.goto('file://' + html); pg.wait_for_function('window.__hazir === true'); pg.wait_for_timeout(300)
     for i in range(n):
         t = i * 1000.0 / fps
-        pg.evaluate('t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; })', t)
+        pg.evaluate('t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); window.zaman(t); }', t)
         ff.stdin.write(pg.screenshot(type='jpeg', quality=92, clip={'x': 0, 'y': 0, 'width': 1080, 'height': 1920}))
     b.close()
 ff.stdin.close(); sys.exit(ff.wait())
 '''
 
 
-def reels_render(d, out_mp4, sure=15.0, fps=30):
+def reels_render(d, out_mp4, sure=15.0, fps=30, fmt='reels'):
     out_mp4 = pathlib.Path(out_mp4).resolve()
     tmp = out_mp4.with_name(out_mp4.stem + '.tmp.mp4')
     html = out_mp4.with_suffix('.html')
-    html.write_text(reels_html(d), encoding='utf-8')
+    html.write_text(reels_html(d, fmt), encoding='utf-8')
     sc = pathlib.Path(tempfile.gettempdir()) / '_reels_frame.py'
     sc.write_text(_FRAME, encoding='utf-8')
     subprocess.run([sys.executable, str(sc), str(html), str(tmp), str(sure), str(fps)], check=True)
@@ -407,20 +584,25 @@ def reels_render(d, out_mp4, sure=15.0, fps=30):
     return out_mp4
 
 
-def reels_kare(d, t_ms, out_jpg):
-    """Videonun belli bir anını JPEG olarak verir (kontrol ve kapak için)."""
-    html = pathlib.Path(out_jpg).resolve().with_suffix('.kare.html')
-    html.write_text(reels_html(d), encoding='utf-8')
+def reels_kare(d, t_ms, out_jpg, fmt='reels'):
+    """Videonun belli an(lar)ını JPEG olarak verir (kontrol ve kapak için).
+    t_ms tek sayı ya da liste olabilir; listede out_jpg içindeki {t} yerine an yazılır."""
+    anlar = t_ms if isinstance(t_ms, (list, tuple)) else [t_ms]
+    html = pathlib.Path(str(out_jpg).replace('{t}', 'x')).resolve().with_suffix('.kare.html')
+    html.write_text(reels_html(d, fmt), encoding='utf-8')
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=['--force-color-profile=srgb', '--font-render-hinting=none'])
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
-        pg.goto('file://' + str(html)); pg.wait_for_timeout(800)
-        pg.evaluate('t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; })', t_ms)
-        pg.screenshot(path=str(out_jpg), type='jpeg', quality=92)
+        pg.goto('file://' + str(html)); pg.wait_for_function('window.__hazir === true'); pg.wait_for_timeout(300)
+        out = []
+        for t in anlar:
+            pg.evaluate('t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); window.zaman(t); }', t)
+            p = str(out_jpg).replace('{t}', str(t))
+            pg.screenshot(path=p, type='jpeg', quality=92); out.append(p)
         b.close()
     html.unlink()
-    return out_jpg
+    return out[0] if not isinstance(t_ms, (list, tuple)) else out
 
 
 # ================================================================ üretim
@@ -457,21 +639,20 @@ def _shoot(items, klasor):
 
 
 def uret(gun, klasor, slug):
-    """gun: {'format': ..., 'veri': {...}} — bkz. takvim.json"""
+    """gun: {'format': ..., 'veri': {...}} — bkz. takvim.json.
+    Her format 15 sn'lik 1080x1920 Reels videosu üretir; aynı video hikaye olarak da paylaşılır."""
     f, d = gun['format'], gun['veri']
-    if f == 'mit':
-        feed = mit_slaytlar(d, 1080, 1350)
-        story = mit_slaytlar(d, 1080, 1920)[0]
-        jpgs = _shoot([('%s_%d' % (slug, i + 1), h, 1080, 1350) for i, h in enumerate(feed)] +
-                      [(slug + '_story', story, 1080, 1920)], klasor)
-        return {'feed': jpgs[:-1], 'story': jpgs[-1], 'video': None, 'cover': None}
-    if f == 'reels':
-        k = pathlib.Path(klasor).resolve(); k.mkdir(parents=True, exist_ok=True)
-        mp4 = reels_render(d, k / (slug + '.mp4'))
-        (k / (slug + '.html')).unlink(missing_ok=True)
-        cover = reels_kare(d, 1500, k / (slug + '_kapak.jpg'))
-        return {'feed': [], 'story': None, 'video': str(mp4), 'cover': str(cover)}
-    fn = SLAYT[f]
-    jpgs = _shoot([(slug + '_4x5', fn(d, 1080, 1350), 1080, 1350),
-                   (slug + '_9x16', fn(d, 1080, 1920), 1080, 1920)], klasor)
-    return {'feed': [jpgs[0]], 'story': jpgs[1], 'video': None, 'cover': None}
+    if f == 'cizim':  # eski statik format artık adım Reels'i olarak işlenir
+        f = 'reels'
+    k = pathlib.Path(klasor).resolve(); k.mkdir(parents=True, exist_ok=True)
+    mp4 = reels_render(d, k / (slug + '.mp4'), fmt=f)
+    (k / (slug + '.html')).unlink(missing_ok=True)
+    cover = reels_kare(d, 1500 if f != 'mit' else 2000, k / (slug + '_kapak.jpg'), fmt=f)
+    return {'feed': [], 'story': None, 'video': str(mp4), 'cover': str(cover)}
+
+
+def kontrol(gun, klasor, slug):
+    """Videonun kritik anlarını JPEG olarak çıkarır (görsel kontrol için)."""
+    f = gun['format'] if gun['format'] != 'cizim' else 'reels'
+    k = pathlib.Path(klasor).resolve(); k.mkdir(parents=True, exist_ok=True)
+    return reels_kare(gun['veri'], KONTROL[f], k / (slug + '_kontrol_{t}.jpg'), fmt=f)

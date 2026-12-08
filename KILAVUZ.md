@@ -1,4 +1,4 @@
-# Fethiye Akü — Günlük Instagram Görevi Kılavuzu (v2: Reels + Hikaye)
+# Fethiye Akü — Günlük Instagram Görevi Kılavuzu (v3: her format Reels + Hikaye)
 
 Bu dosya her sabah 08:45'te (Europe/Istanbul) çalışan görevin talimatıdır.
 Görev sıfırdan başlayan bir oturumda çalışır; bu dosya dışında hiçbir şey hatırlamaz.
@@ -8,11 +8,11 @@ Görev sıfırdan başlayan bir oturumda çalışır; bu dosya dışında hiçbi
 ## Depo düzeni
 
 ```
-formatlar.py     format motoru: uret(gun, klasor, slug), reels_kare(veri, ms, jpg), TEMALAR, TEMA_SIRASI
+formatlar.py     video motoru: uret(gun, klasor, slug), kontrol(gun, klasor, slug), TEMALAR, TEMA_SIRASI, KONTROL
 sahneler.py      renkli illüstrasyon kütüphanesi: SAHNE['ad']()
-brandkit.py      eski statik kart motoru (yalnızca 'cizim' formatı kullanır)
+brandkit.py      eski statik kart motoru (artık kullanılmıyor; 'cizim' formatı 'reels' olarak işlenir)
 fontcss.txt      gömülü Barlow / Barlow Condensed
-takvim.json      günlük takvim (v2) — ESAS KAYNAK
+takvim.json      günlük takvim (v3) — ESAS KAYNAK (9 Ara 2026 – 8 Oca 2027 yazılı)
 konular.json     eski takvim (v1) — konu fikri havuzu olarak kullanılabilir, doğrudan yayınlanmaz
 assets/          logolar ve ürün görselleri
 gonderiler/      yayınlananlar: gonderiler/YYYY-MM-DD/<tarih>_<slug>.mp4 ve _kapak.jpg
@@ -27,8 +27,8 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
 2. **Bugünü belirle** (Europe/Istanbul, saat aracından).
 3. **Bugün zaten paylaşıldı mı?** Windsor `get_fields` → `get_data` (connector `instagram`) ile son 3 günün `timestamp`, `media_type`, `media_caption` alanlarını oku. Bugün tarihli bir REELS/IMAGE/CAROUSEL_ALBUM varsa hiçbir şey yayınlama; "bugün zaten paylaşılmış" diye raporla ve bitir.
 4. **Günü seç** (`takvim.json`):
-   - `ozel_gunler` içinde bugün varsa `ozel_gun_icerik[ad]` kullanılır (yoksa "Özel günler" bölümüne göre yaz).
-   - Değilse `index = (bugün − baslangic).gün`. Negatifse hiçbir şey yapma. `gunler[index]` varsa onu kullan.
+   - `index = (bugün − baslangic).gün`. Negatifse hiçbir şey yapma. `gunler[index]` varsa onu kullan
+     (özel günler, ör. 31 Aralık yılbaşı, listede kendi yerinde yazılıdır).
    - Liste bittiyse "Liste bitince" bölümüne göre yeni gün yaz, `gunler` sonuna ekle.
 5. **Üret.** `gonderiler/<tarih>/<tarih>_<slug>.mp4` zaten varsa (önceden üretilmiş) onu kullan. Yoksa:
    ```python
@@ -38,7 +38,7 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
    # r['video'] -> mp4, r['cover'] -> kapak jpg
    ```
    Render ~1 dakika sürer.
-6. **Kontrol et.** `F.reels_kare(gun['veri'], ms, jpg)` ile 1500, 4700, 7700, 10700, 13900 ms karelerini üret ve Read ile bak. Yazı taşması, üst üste binme, boş sahne olmamalı. Sorun varsa metni kısaltıp yeniden üret; düzelemiyorsa yayınlama, raporla. Kontrol karelerini commit etme.
+6. **Kontrol et.** `F.kontrol(gun, '/tmp/kontrol', slug)` formatın kritik anlarını (`F.KONTROL[format]`) JPEG olarak verir; hepsine Read ile bak. Yazı taşması, üst üste binme, boş sahne olmamalı. Sorun varsa metni kısaltıp yeniden üret; düzelemiyorsa yayınlama, raporla. Kontrol karelerini commit etme.
 7. **Commit + push** (sadece `.mp4` ve `_kapak.jpg`; mesaj `<tarih> <slug>`).
 8. **Herkese açık adres.**
    - `YAYIN_TABANI` = `https://sefatosun.github.io/fethiyeaku-instagram` (GitHub Pages). `curl -sI <taban>/gonderiler/<tarih>/<dosya>.mp4` 200 ve `video/mp4` dönmeli; Pages yayını push'tan sonra 1–3 dakika sürebilir, en fazla ~5 dakika bekle.
@@ -47,26 +47,37 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
    - `create_video_post`: `video_url` = mp4 adresi, `caption` = günün caption'ı, `cover_url` = kapak jpg adresi, `share_to_feed` = true.
    - `create_story`: `video_url` = aynı mp4.
    - Hata olursa bir kez tekrar dene; olmazsa diğerini yine de dene ve raporla. Aynı videoyu iki kez yayınlama.
-10. **Tahmin günü cevabı.** Dün `format` = `tahmin` ise ve `veri.cevap` varsa: Windsor `get_data` ile dünkü gönderinin `media_id`'sini bul, `create_comment` ile cevabı yaz ("Doğru cevap: B — …"). Bunu bugünkü yayından sonra yap.
+10. **Tahmin günü cevabı.** Dün `format` = `tahmin` ise: Windsor `get_data` ile dünkü gönderinin `media_id`'sini bul, `create_comment` ile
+    `"✅ Doğru cevap: {veri.cevap}! {veri.cevap_aciklama} Bilenleri tebrik ederiz 👏"` yaz. Bunu bugünkü yayından sonra yap.
 11. **Raporla** (Türkçe, kısa): konu, Reels ve hikaye yayınlandı mı (media id), hata varsa ne. Kapak JPEG'ini SendUserFile ile ekle.
 
 ## Formatlar ve haftalık ritim
 
-Her gün `format` alanı videonun kurgusunu belirler. Takvim yazılırken haftalık ritim:
+Her format 15 sn'lik 1080x1920 videodur (sağ üstte format rozeti, sol üstte logo, üstte ilerleme çubuğu).
+Yazılar sığmazsa motor otomatik küçültür, yine de metinleri kısa tut.
 
-| Gün | format | Kurgu |
-|---|---|---|
-| Pzt | `mit` | İddia → hüküm damgası (MİT/GERÇEK) → 2 açıklama → kapanış |
-| Sal | `reels` | Kanca → 3 adım (her adım kendi sahnesi) → kapanış |
-| Çar | `reels` | (bilgi/püf noktası) |
-| Per | `vitrin` | Ürün sahneye girer, ad + etiketler, kapanış |
-| Cum | `tahmin` | Soru → A/B → 3-2-1 → "cevabı yorumlara yaz"; cevap ertesi gün yorumda |
-| Cmt | `rakam` | Dev rakam sayarak gelir → anlamı → kapanış |
-| Paz | `reels` | Hizmet / usta / pazar açığız |
+| Gün | format | Kurgu | `veri` alanları |
+|---|---|---|---|
+| Pzt | `mit` | İddia → MİT/GERÇEK damgası → neden → kapanış | iddia, hukum (MİT/GERÇEK), aciklama_baslik, detay_baslik, aciklama, kanca_sahne, hukum_sahne, aciklama_sahne |
+| Sal | `reels` | Kanca → 3 adım → kapanış | kanca, kanca2, kanca_sahne, adimlar [[baslik, metin, sahne] ×3] |
+| Çar | `reels` | (bilgi/püf noktası) | aynı |
+| Per | `vitrin` | Kanca → ürün + marka + etiketler → kimin için → kapanış | kanca, kanca2, kanca_sahne, ust, ad, alt, chips[≤3], marka_logo, urun, neden_baslik, neden, neden_sahne |
+| Cum | `tahmin` | Soru → A/B kartları → 3-2-1 → "cevabını yorumlara yaz" | soru, soru_kisa, a{sahne\|gorsel\|metin, etiket}, b{…}, ipucu, kanca_sahne, **cevap, cevap_aciklama** |
+| Cmt | `rakam` | Kanca → dev rakam sayarak gelir → anlamı → kapanış | kanca, kanca2, on, sayi, ondalik, birim, etiket, rakam_sahne, detay_baslik, aciklama, aciklama_sahne |
+| Paz | `hizmet` | Kanca → tik'lenen kontrol listesi → kapanış | kanca, kanca2, kanca_sahne, baslik, maddeler[≤5], liste_sahne |
 
-**Tema** (`veri.tema`): `TEMALAR` içinden. Ardışık iki gün aynı tema olmaz; `TEMA_SIRASI` dönüşümlü kullanılır. Konuya uygun seç (kış → gece/gokyuzu, yaz → gunbatimi, ürün → turuncu/krem).
+Hepsinde ortak: `tema`, `son` (kapanış cümlesi, `<o>…</o>` turuncu/vurgu), `son_sahne`, isteğe bağlı `rozet` (sağ üst yazı).
 
-**Sahneler** (`sahneler.SAHNE`): kis_gece, aku_soguk, motor_zorlaniyor, yaz_sicak, usta_aku, takviye, multimetre. Bir videoda aynı sahne iki kez kullanılmaz; ardışık günlerde aynı kanca sahnesi kullanılmaz. Yeni sahne gerekiyorsa `sahneler.py`'ye aynı tarzda (renkli gradyan, gölge, viewBox 600x480) ekle ve commit et.
+**Tema** (`veri.tema`): `TEMALAR` içinden (gece, gunbatimi, nane, turuncu, mor, bordo, gokyuzu, krem). Ardışık iki gün aynı tema olmaz.
+
+**Sahneler** (`sahneler.SAHNE`): kis_gece, aku_soguk, motor_zorlaniyor, yaz_sicak, usta_aku, takviye, multimetre, tekne_marin,
+karavan, uzun_park, kisa_yol, start_stop, korozyon, sarj_cihazi, yagmur_silecek, motosiklet, aku_ic, far_acik, gosterge_isik,
+yilbasi, soru_aku, kontrol_listesi, dukkan. Bir videoda aynı sahneyi en fazla iki kez kullan; ardışık günlerde aynı kanca sahnesi olmaz;
+kapanışlarda dükkan / usta_aku / konuya uygun sahne dönüşümlü kullanılır. Yeni sahne gerekiyorsa `sahneler.py`'ye aynı tarzda
+(renkli gradyan, gölge, viewBox 600x480) ekle ve commit et.
+
+**Ürün görselleri:** vitrinde ürün adı ve etiketler görseldeki ürünle birebir uyumlu olmalı (ör. `urun-orbus-aku.png` 12V 24Ah
+elektrikli motor/bisiklet aküsüdür, binek akü değildir). Görseli Read ile açıp kontrol etmeden ürün iddiası yazma.
 
 ## İçerik kuralları (değişmez)
 
@@ -75,7 +86,7 @@ Her gün `format` alanı videonun kurgusunu belirler. Takvim yazılırken haftal
 - Doğrulanmamış teknik iddia yazma; rakamlarda yaygın kabul görmüş, güvenli değerler kullan.
 - Rakip marka kötüleme yok.
 - Caption sonunda **en fazla 5 hashtag**, hepsi en sonda. Her caption'da `📍 Fethiye ☎️ 0850 259 00 48`.
-- Video metinleri kısa: kanca satırları ≤ 18 karakter, adım başlığı ≤ 24, açıklama ≤ 70.
+- Video metinleri kısa: kanca satırları ≤ 20 karakter, adım başlığı ≤ 24, açıklama ≤ 110.
 - Marka ilişkileri: Bosch **bölge bayii**, Varta **satış noktası**, Orbus **yetkili satış noktası**, Lexron **satış noktası**, Procharge **Fethiye Akü'nün kendi markası (2 yıl garanti)**.
 - Hizmetler: ücretsiz akü testi, yerinde akü değişimi (Fethiye ve çevresi), hafıza koruyucu ile değişim, hurda akü değerinde alınır, pazar günleri açık.
 
