@@ -312,6 +312,15 @@ TEMA_SIRASI = ['gece', 'gunbatimi', 'nane', 'turuncu', 'mor', 'bordo', 'gokyuzu'
 
 
 def _sh(ad):
+    """Sahne adı ya da gerçek görsel:
+       'foto:site/dosya.jpg'            -> beyaz, gölgeli kart içinde fotoğraf
+       'urunler:a.jpg,b.jpg,c.jpg'      -> yan yana ürün kartları (assets/ altına göre yol)"""
+    if ad.startswith('foto:'):
+        return '<div class="fkart"><img src="%s"></div>' % asset(ad[5:])
+    if ad.startswith('urunler:'):
+        ks = ad[8:].split(',')
+        return '<div class="ukatar">%s</div>' % ''.join(
+            '<div class="fkart k%d" style="animation-delay:%.2fs"><img src="%s"></div>' % (i, .12 * i, asset(k)) for i, k in enumerate(ks))
     from sahneler import SAHNE
     return SAHNE[ad]().replace('<svg ', "<svg width='100%' height='100%' ")
 
@@ -395,8 +404,12 @@ def _seg_vitrin(d):
     r = oran(d['marka_logo'])
     chips = ''.join('<span class="chip cond" style="animation:pop .45s %.2fs both cubic-bezier(.2,.9,.3,1.3)">%s</span>'
                     % (4.2 + .45 * i, c) for i, c in enumerate(d.get('chips', [])))
-    urun = ('<div class="urun"><img class="ui" src="%s"><div class="mlogo"><img src="%s" style="height:60px;width:%dpx"></div></div>'
-            % (asset_kirp(d['urun']), asset_koyu(d['marka_logo']), int(60 * r)))
+    if d['urun'].lower().endswith(('.jpg', '.jpeg')):  # beyaz zeminli ürün fotoğrafı -> kart
+        ui = '<div class="ukart"><img src="%s"></div>' % asset(d['urun'])
+    else:
+        ui = '<img class="ui" src="%s">' % asset_kirp(d['urun'])
+    urun = ('<div class="urun">%s<div class="mlogo"><img src="%s" style="height:60px;width:%dpx"></div></div>'
+            % (ui, asset_koyu(d['marka_logo']), int(60 * r)))
     return [
         dict(m='<div class="cond up k1">%s</div><div class="cond up k2">%s</div>' % (o(d['kanca']), o(d.get('kanca2', ''))),
              g=_sh(d.get('kanca_sahne', 'soru_aku')), t0=0.0, t1=3.0),
@@ -536,6 +549,15 @@ def reels_html(d, fmt='reels'):
 .urun{position:relative;height:100%%;display:flex;align-items:center;justify-content:center}
 .urun:before{content:'';position:absolute;width:640px;height:640px;border-radius:50%%;background:rgba(255,255,255,.14)}
 .ui{position:relative;max-width:86%%;max-height:80%%;min-width:62%%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
+.ukart{position:relative;width:640px;height:640px;background:#fff;border-radius:44px;padding:36px;
+  box-shadow:0 40px 70px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.ukart img{max-width:100%%;max-height:100%%;object-fit:contain}
+.fkart{width:100%%;height:100%%;background:#fff;border-radius:40px;padding:34px;box-shadow:0 30px 50px rgba(0,0,0,.3);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fkart img{max-width:100%%;max-height:100%%;object-fit:contain;border-radius:18px}
+.ukatar{display:flex;gap:26px;height:100%%;align-items:center}
+.ukatar .fkart{flex:1 1 0;min-width:0;height:auto;aspect-ratio:1;padding:18px;border-radius:30px;animation:pop .5s both}
+.ukatar .k1{transform:translateY(-40px)}
 .mlogo{position:absolute;right:30px;top:20px;background:#fff;border-radius:18px;padding:16px 24px;display:flex;
   box-shadow:0 12px 30px rgba(0,0,0,.25);animation:pop .5s 3.9s both}
 .md{display:flex;align-items:center;gap:22px;font-size:calc(var(--f)*48px);font-weight:600;color:var(--yz);margin-top:18px}

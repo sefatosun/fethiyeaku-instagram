@@ -50,7 +50,7 @@
      "Varta"
     ],
     "marka_logo": "logo-varta-clarios.png",
-    "urun": "urun-varta-n70-efb.png",
+    "urun": "site/site-varta-dynamic-efb-60-n60.jpg",
     "neden_baslik": "Neden <o>EFB?</o>",
     "neden": "Trafikte motor her durduğunda yükü akü çeker. EFB bu sık dur-kalka göre güçlendirilmiştir.",
     "neden_sahne": "kisa_yol",
@@ -224,7 +224,7 @@
     "neden": "Karavan, tekne, iş aracı ya da elektrik kesintisi: aküden ev tipi prize enerji almak isteyen herkes.",
     "neden_sahne": "tekne_marin",
     "son": "İhtiyacını anlat, <o>doğrusunu seçelim</o>",
-    "son_sahne": "karavan"
+    "son_sahne": "foto:site/site-lexron-gunes-paneli-42w.png"
    },
    "caption": "Karavanda kahve makinesi, teknede şarj aleti... Peki bu priz nereden geliyor? 🔌\n\nAkü 12 volt doğru akım verir. İnverter bu enerjiyi ev tipi prize çevirir.\n\nFethiye Akü olarak Lexron satış noktasıyız. Hangi cihazı çalıştıracağınızı söyleyin, ihtiyacınıza uygun inverteri ve aküyü birlikte seçelim.\n\nİnverterle en çok neyi çalıştırmak isterdiniz? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#lexron #inverter #karavan #fethiyeakü #fethiye"
   },
@@ -268,7 +268,7 @@
     "aciklama": "Altı hücre seri bağlanır: 6 × 2,1 ≈ 12,6 volt. Tek bir hücre zayıflarsa akünün tamamı güç kaybeder.",
     "aciklama_sahne": "multimetre",
     "son": "Hücreleri <o>test edelim</o>",
-    "son_sahne": "multimetre"
+    "son_sahne": "urunler:site/site-bosch-s4-60.jpg,site/site-varta-dynamic-efb-60-n60.jpg,site/site-procharge-efb-60.jpg"
    },
    "caption": "Dışarıdan tek bir kutu, içeride altı ayrı hücre 🔋\n\nHer hücre yaklaşık 2,1 volt üretir. Altısı seri bağlanınca 12,6 volt eder; \"12 voltluk akü\" dediğimiz şey bu.\n\nBir hücre zayıfladığında akünün tamamı güç kaybeder. Test cihazı bunu dışarıdan anlamamızı sağlar.\n\nAkünün içinde bu kadar parça olduğunu biliyor muydunuz? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #bilgi #fethiyeakü #fethiye #oto"
   },
@@ -287,7 +287,7 @@
      "Ah ve CCA değeri",
      "Kutup yönü"
     ],
-    "liste_sahne": "kontrol_listesi",
+    "liste_sahne": "urunler:site/site-bosch-s4e-efb-60.jpg,site/site-varta-dynamic-agm-60-a8.jpg,site/site-procharge-60-d23.jpg",
     "son": "Ruhsatı getir, <o>gerisi bizde</o>",
     "son_sahne": "usta_aku"
    },
@@ -388,7 +388,7 @@
      "Procharge"
     ],
     "marka_logo": "logo-procharge.png",
-    "urun": "urun-procharge-efb70.png",
+    "urun": "site/site-procharge-efb-60.jpg",
     "neden_baslik": "Neden <o>Procharge?</o>",
     "neden": "Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. 2 yıl garanti, Fethiye'de muhatap hep aynı.",
     "neden_sahne": "kontrol_listesi",
@@ -631,7 +631,7 @@
      "Lexron satış noktası",
      "Procharge, 2 yıl garanti"
     ],
-    "liste_sahne": "kontrol_listesi",
+    "liste_sahne": "urunler:site/site-bosch-s4-60.jpg,site/site-varta-dynamic-60-d24.jpg,site/site-procharge-75.jpg",
     "son": "Gel, <o>karşılaştıralım</o>",
     "son_sahne": "dukkan"
    },
@@ -646,7 +646,7 @@
     "hukum": "MİT",
     "kanca_sahne": "start_stop",
     "aciklama_baslik": "EFB ya da <o>AGM</o> ister",
-    "hukum_sahne": "start_stop",
+    "hukum_sahne": "urunler:site/site-bosch-s5a-agm-60.jpg,site/site-varta-dynamic-efb-60-n60.jpg",
     "detay_baslik": "Olmazsa <o>ne olur?</o>",
     "aciklama": "Sıradan akü sık dur-kalkın yüküne dayanmaz; çabuk yıpranır, start-stop da çalışmamaya başlayabilir.",
     "aciklama_sahne": "kisa_yol",
@@ -706,8 +706,8 @@
      ],
      [
       "Doğru akü <o>uzun kamp</o>",
-      "Uzun süre az akım çekmeye uygun akü, kampı uzatır.",
-      "sarj_cihazi"
+      "Lityum ya da derin döngü akü, uzun süre az akım çekmeye dayanır.",
+      "foto:site/site-lexron-lityum-100ah.jpg"
      ]
     ],
     "son": "Karavan sistemini <o>birlikte kuralım</o>",

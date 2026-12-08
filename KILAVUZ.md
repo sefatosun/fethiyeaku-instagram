@@ -76,6 +76,11 @@ yilbasi, soru_aku, kontrol_listesi, dukkan. Bir videoda aynı sahneyi en fazla i
 kapanışlarda dükkan / usta_aku / konuya uygun sahne dönüşümlü kullanılır. Yeni sahne gerekiyorsa `sahneler.py`'ye aynı tarzda
 (renkli gradyan, gölge, viewBox 600x480) ekle ve commit et.
 
+**Gerçek ürün fotoğrafları:** `assets/site/` (fethiyeaku.com'dan alınan Bosch, Varta, Procharge, Lexron fotoğrafları).
+Sahne yerine şöyle kullanılır: `foto:site/dosya.jpg` (beyaz kart içinde tek fotoğraf) ya da
+`urunler:site/a.jpg,site/b.jpg,site/c.jpg` (yan yana ürün kartları). Vitrinde `urun` alanı `.jpg` ise ürün beyaz kartta gösterilir.
+Kullanıcının sohbete yüklediği yeni fotoğraflar da `assets/site/` altına eklenir.
+
 **Ürün görselleri:** vitrinde ürün adı ve etiketler görseldeki ürünle birebir uyumlu olmalı (ör. `urun-orbus-aku.png` 12V 24Ah
 elektrikli motor/bisiklet aküsüdür, binek akü değildir). Görseli Read ile açıp kontrol etmeden ürün iddiası yazma.
 
