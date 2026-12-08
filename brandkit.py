@@ -356,7 +356,7 @@ def render_all(p, slug):
     """İki formatı da HTML + PNG olarak /mnt/user-data/outputs içine yazar."""
     jobs = []
     for fmt in ('9x16', '4x5'):
-        f = OUT / ('%s_%s.html' % (slug, fmt))
+        f = (OUT / ('%s_%s.html' % (slug, fmt))).resolve()
         f.write_text(build(p, fmt), encoding='utf-8')
         jobs.append((str(f), DIM[fmt]['W'], DIM[fmt]['H']))
     sc = pathlib.Path('/tmp/_shot.py'); sc.write_text(_SHOT, encoding='utf-8')
@@ -383,7 +383,7 @@ def render_jpeg(p, slug, outdir):
     from PIL import Image
     global OUT
     old = OUT
-    OUT = pathlib.Path(outdir); OUT.mkdir(parents=True, exist_ok=True)
+    OUT = pathlib.Path(outdir).resolve(); OUT.mkdir(parents=True, exist_ok=True)
     try:
         pngs = render_all(p, slug)
     finally:
