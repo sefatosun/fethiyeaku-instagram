@@ -1,0 +1,40 @@
+{
+ "aciklama": "Fethiye Akü günlük Reels takvimi (v2). Gün indeksi = (bugün - baslangic).gün. Her gün bir Reels videosu + aynı video hikaye olarak yayınlanır.",
+ "baslangic": "2026-12-09",
+ "ozel_gunler": {
+  "2026-12-31": "yilbasi"
+ },
+ "gunler": [
+  {
+   "slug": "Sabah_Mars",
+   "format": "reels",
+   "veri": {
+    "tema": "gece",
+    "kanca": "Sabah marş",
+    "kanca2": "ağır mı dönüyor?",
+    "kanca_sahne": "kis_gece",
+    "adimlar": [
+     [
+      "Soğuk, gücü <o>düşürür</o>",
+      "Hava soğudukça akünün verebildiği güç azalır.",
+      "aku_soguk"
+     ],
+     [
+      "Motor daha <o>çok ister</o>",
+      "Soğuk motor ağır döner, marş daha fazla güç çeker.",
+      "motor_zorlaniyor"
+     ],
+     [
+      "Yaz <o>yorgunluğu</o>",
+      "Sıcakta yıpranan akü, ilk soğuk sabahlarda pes eder.",
+      "yaz_sicak"
+     ]
+    ],
+    "son": "Ücretsiz akü testi <o>2 dakika</o>",
+    "son_sahne": "usta_aku"
+   },
+   "caption": "Bu sabah kontağı çevirdiğinizde marş bir an düşündü mü? 🤔❄️\n\nO bir saniyelik tereddüt, akünüzün size verdiği ilk sinyal.\n\n1️⃣ Soğuk, akünün verebildiği gücü düşürür\n2️⃣ Soğuk motor daha ağır döner, daha çok güç ister\n3️⃣ Yazın sıcakta yıpranan akü, ilk soğuk sabahlarda pes eder\n\nAkünüzü dijital cihazla 2 dakikada ücretsiz test ediyoruz. Sağlamsa sağlam deriz.\n\nSizin aracınız bu sabah kaçıncı denemede çalıştı? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
+  }
+ ],
+ "ozel_gun_icerik": {}
+}

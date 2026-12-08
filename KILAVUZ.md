@@ -1,82 +1,91 @@
-# Fethiye Akü — Günlük Instagram Görevi Kılavuzu
+# Fethiye Akü — Günlük Instagram Görevi Kılavuzu (v2: Reels + Hikaye)
 
-Bu dosya, her sabah 08:45'te (Europe/Istanbul) çalışan görevin talimatıdır.
+Bu dosya her sabah 08:45'te (Europe/Istanbul) çalışan görevin talimatıdır.
 Görev sıfırdan başlayan bir oturumda çalışır; bu dosya dışında hiçbir şey hatırlamaz.
+
+**Kural: Her gün tek bir Reels videosu üretilir; aynı video hem Reels (feed'de de görünür) hem hikaye olarak yayınlanır.**
 
 ## Depo düzeni
 
 ```
-brandkit.py      üretim motoru (Post, ICON, post_from_dict, render_jpeg)
-fontcss.txt      gömülü Barlow / Barlow Condensed fontları
-konular.json     konu takvimi + özel gün içerikleri
-assets/          logolar ve ürün görselleri (kesilmiş, saydam PNG)
-gonderiler/      yayınlanan görseller: gonderiler/YYYY-MM-DD/*.jpg
+formatlar.py     format motoru: uret(gun, klasor, slug), reels_kare(veri, ms, jpg), TEMALAR, TEMA_SIRASI
+sahneler.py      renkli illüstrasyon kütüphanesi: SAHNE['ad']()
+brandkit.py      eski statik kart motoru (yalnızca 'cizim' formatı kullanır)
+fontcss.txt      gömülü Barlow / Barlow Condensed
+takvim.json      günlük takvim (v2) — ESAS KAYNAK
+konular.json     eski takvim (v1) — konu fikri havuzu olarak kullanılabilir, doğrudan yayınlanmaz
+assets/          logolar ve ürün görselleri
+gonderiler/      yayınlananlar: gonderiler/YYYY-MM-DD/<tarih>_<slug>.mp4 ve _kapak.jpg
 KILAVUZ.md       bu dosya
 ```
 
-Instagram hesabı: **fethiyeaku** — Windsor.ai hesap id `17841437637328807`, connector `instagram`.
+Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `17841437637328807`.
 
 ## Her sabahki adımlar
 
-1. **Depoyu hazırla.** `sefatosun/fethiyeaku-instagram` deposunu push erişimiyle oturuma ekle (add_repo, access "push"), verilen komutla klonla. Chromium ve Playwright hazırdır; `playwright install` çalıştırma. PIL yoksa `pip install pillow --break-system-packages`.
-2. **Bugünü belirle.** Tarihi saat aracından al (Europe/Istanbul).
-3. **Bugün zaten paylaşıldı mı?** Windsor `get_fields` → `get_data` ile `instagram` connector'ından son 3 günün `timestamp`, `media_caption` alanlarını oku. Bugün tarihli bir feed gönderisi (IMAGE/CAROUSEL_ALBUM/REELS) zaten varsa hiçbir şey yayınlama, sadece "bugün zaten paylaşılmış" diye raporla ve bitir.
-4. **Konuyu seç.**
-   - `konular.json` → `ozel_gunler` içinde bugünün tarihi varsa o özel günün içeriğini (`ozel_gun_icerik`) kullan. Listede o güne denk gelen `_ozel_gun` yer tutucusu atlanır.
-   - Yoksa: `index = (bugün − baslangic).gün`. `index` negatifse hiçbir şey yayınlama. `gonderiler[index]` varsa onu kullan (negatif indeksle listenin sonundan okuma yapma).
-   - Liste bittiyse: aşağıdaki **"Liste bitince"** bölümüne göre yeni bir konu yaz.
-5. **Üret.**
+1. **Depoyu hazırla.** `sefatosun/fethiyeaku-instagram`'ı push erişimiyle ekle (add_repo, access "push") ve verilen komutla klonla. Chromium, Playwright ve ffmpeg hazırdır; `playwright install` çalıştırma.
+2. **Bugünü belirle** (Europe/Istanbul, saat aracından).
+3. **Bugün zaten paylaşıldı mı?** Windsor `get_fields` → `get_data` (connector `instagram`) ile son 3 günün `timestamp`, `media_type`, `media_caption` alanlarını oku. Bugün tarihli bir REELS/IMAGE/CAROUSEL_ALBUM varsa hiçbir şey yayınlama; "bugün zaten paylaşılmış" diye raporla ve bitir.
+4. **Günü seç** (`takvim.json`):
+   - `ozel_gunler` içinde bugün varsa `ozel_gun_icerik[ad]` kullanılır (yoksa "Özel günler" bölümüne göre yaz).
+   - Değilse `index = (bugün − baslangic).gün`. Negatifse hiçbir şey yapma. `gunler[index]` varsa onu kullan.
+   - Liste bittiyse "Liste bitince" bölümüne göre yeni gün yaz, `gunler` sonuna ekle.
+5. **Üret.** `gonderiler/<tarih>/<tarih>_<slug>.mp4` zaten varsa (önceden üretilmiş) onu kullan. Yoksa:
    ```python
-   import sys, json; sys.path.insert(0, '<depo yolu>')
-   from brandkit import post_from_dict, render_jpeg
-   r = render_jpeg(post_from_dict(g['post']), f'{tarih}_{g["slug"]}', '<depo>/gonderiler/<tarih>')
+   import sys, json; sys.path.insert(0, '<depo>')
+   import formatlar as F
+   r = F.uret(gun, '<depo>/gonderiler/<tarih>', f'{tarih}_{gun["slug"]}')
+   # r['video'] -> mp4, r['cover'] -> kapak jpg
    ```
-   `render_jpeg` 4x5 ve 9x16 JPEG üretir (yanında HTML/PNG de çıkar; HTML ve PNG'leri sil, sadece `.jpg` commit edilir).
-6. **Kontrol et.** İki JPEG'i Read ile aç ve bak: yazı taşması, üst üste binme, yanlış logo, kesik ürün olmamalı. Sorun varsa metni kısaltıp yeniden üret. Düzelemiyorsa yayınlama, raporla.
-7. **Yayına hazırla.** `gonderiler/<tarih>/` klasörünü commit et ve push et (mesaj: `<tarih> <slug>`).
-   Görsel adresi:
-   `https://raw.githubusercontent.com/sefatosun/fethiyeaku-instagram/main/gonderiler/<tarih>/<dosya>.jpg`
-   Adres 200 dönene kadar (en fazla ~2 dakika) `curl -sI` ile bekle.
-8. **Yayınla (Windsor `execute_action`, connector `instagram`, account `17841437637328807`).**
-   - `create_image_post`: `image_url` = 4x5 JPEG, `caption` = gönderinin caption'ı, `alt_text` = kısa Türkçe görsel açıklaması.
-   - `create_story`: `image_url` = 9x16 JPEG (hikayede caption yoktur).
-   - Bir eylem hata verirse bir kez tekrar dene; yine olmazsa diğerini yine de dene ve hatayı raporla. Aynı gönderiyi iki kez yayınlama.
-9. **Raporla.** Kısa Türkçe özet: konu, gönderi + hikaye yayınlandı mı, hata varsa ne. Görsellerin JPEG'lerini SendUserFile ile ekle.
+   Render ~1 dakika sürer.
+6. **Kontrol et.** `F.reels_kare(gun['veri'], ms, jpg)` ile 1500, 4700, 7700, 10700, 13900 ms karelerini üret ve Read ile bak. Yazı taşması, üst üste binme, boş sahne olmamalı. Sorun varsa metni kısaltıp yeniden üret; düzelemiyorsa yayınlama, raporla. Kontrol karelerini commit etme.
+7. **Commit + push** (sadece `.mp4` ve `_kapak.jpg`; mesaj `<tarih> <slug>`).
+8. **Herkese açık adres.**
+   - `YAYIN_TABANI` = `https://sefatosun.github.io/fethiyeaku-instagram` (GitHub Pages). `curl -sI <taban>/gonderiler/<tarih>/<dosya>.mp4` 200 ve `video/mp4` dönmeli; Pages yayını push'tan sonra 1–3 dakika sürebilir, en fazla ~5 dakika bekle.
+   - Pages 404 veriyorsa yedek: `https://raw.githubusercontent.com/sefatosun/fethiyeaku-instagram/main/<yol>`.
+9. **Yayınla** (Windsor `execute_action`, connector `instagram`, account `17841437637328807`):
+   - `create_video_post`: `video_url` = mp4 adresi, `caption` = günün caption'ı, `cover_url` = kapak jpg adresi, `share_to_feed` = true.
+   - `create_story`: `video_url` = aynı mp4.
+   - Hata olursa bir kez tekrar dene; olmazsa diğerini yine de dene ve raporla. Aynı videoyu iki kez yayınlama.
+10. **Tahmin günü cevabı.** Dün `format` = `tahmin` ise ve `veri.cevap` varsa: Windsor `get_data` ile dünkü gönderinin `media_id`'sini bul, `create_comment` ile cevabı yaz ("Doğru cevap: B — …"). Bunu bugünkü yayından sonra yap.
+11. **Raporla** (Türkçe, kısa): konu, Reels ve hikaye yayınlandı mı (media id), hata varsa ne. Kapak JPEG'ini SendUserFile ile ekle.
+
+## Formatlar ve haftalık ritim
+
+Her gün `format` alanı videonun kurgusunu belirler. Takvim yazılırken haftalık ritim:
+
+| Gün | format | Kurgu |
+|---|---|---|
+| Pzt | `mit` | İddia → hüküm damgası (MİT/GERÇEK) → 2 açıklama → kapanış |
+| Sal | `reels` | Kanca → 3 adım (her adım kendi sahnesi) → kapanış |
+| Çar | `reels` | (bilgi/püf noktası) |
+| Per | `vitrin` | Ürün sahneye girer, ad + etiketler, kapanış |
+| Cum | `tahmin` | Soru → A/B → 3-2-1 → "cevabı yorumlara yaz"; cevap ertesi gün yorumda |
+| Cmt | `rakam` | Dev rakam sayarak gelir → anlamı → kapanış |
+| Paz | `reels` | Hizmet / usta / pazar açığız |
+
+**Tema** (`veri.tema`): `TEMALAR` içinden. Ardışık iki gün aynı tema olmaz; `TEMA_SIRASI` dönüşümlü kullanılır. Konuya uygun seç (kış → gece/gokyuzu, yaz → gunbatimi, ürün → turuncu/krem).
+
+**Sahneler** (`sahneler.SAHNE`): kis_gece, aku_soguk, motor_zorlaniyor, yaz_sicak, usta_aku, takviye, multimetre. Bir videoda aynı sahne iki kez kullanılmaz; ardışık günlerde aynı kanca sahnesi kullanılmaz. Yeni sahne gerekiyorsa `sahneler.py`'ye aynı tarzda (renkli gradyan, gölge, viewBox 600x480) ekle ve commit et.
 
 ## İçerik kuralları (değişmez)
 
-- Dil Türkçe, ton samimi ve bilgilendirici; satış baskısı yok.
-- **Fiyat, indirim, kampanya, stok iddiası yazma.** Bunlar onaysız yayınlanmaz.
-- Doğrulanmamış teknik iddia yazma. Rakam kullanacaksan yaygın kabul görmüş ve güvenli olanı yaz (ör. 12,6 V tam dolu).
+- Türkçe, samimi, merak uyandıran. Caption'ın **ilk satırı kanca** (soru ya da şaşırtan bir cümle), **son cümlesi soru** (yorum getirsin).
+- **Fiyat, indirim, kampanya, stok iddiası yazma.**
+- Doğrulanmamış teknik iddia yazma; rakamlarda yaygın kabul görmüş, güvenli değerler kullan.
 - Rakip marka kötüleme yok.
-- Caption sonunda **en fazla 5 hashtag**, hepsi en sonda.
-- Her caption'da: `📍 Fethiye ☎️ 0850 259 00 48`.
+- Caption sonunda **en fazla 5 hashtag**, hepsi en sonda. Her caption'da `📍 Fethiye ☎️ 0850 259 00 48`.
+- Video metinleri kısa: kanca satırları ≤ 18 karakter, adım başlığı ≤ 24, açıklama ≤ 70.
 - Marka ilişkileri: Bosch **bölge bayii**, Varta **satış noktası**, Orbus **yetkili satış noktası**, Lexron **satış noktası**, Procharge **Fethiye Akü'nün kendi markası (2 yıl garanti)**.
 - Hizmetler: ücretsiz akü testi, yerinde akü değişimi (Fethiye ve çevresi), hafıza koruyucu ile değişim, hurda akü değerinde alınır, pazar günleri açık.
 
-## Tasarım kuralları
-
-- Lacivert zemin, turuncu vurgu `#F2892F`, Barlow / Barlow Condensed — hepsi `brandkit.py` içinde, değiştirme.
-- Başlık iki satır: `h1` beyaz, `h2` turuncu. Her satır kısa olmalı (9:16'da ~16, 4:5'te ~18 karakteri geçmesin).
-- `sub` içinde `<o>|</o>` turuncu ayraçtır.
-- Tedarikçi logosu `dealer` ile üstte ortalanır; `badge` sağ üstte kısa kelime (en fazla ~7 harf).
-- Bir gönderide `rows` (numaralı liste, en fazla 5) **veya** `hero` (ürün görseli) kullan; ikisini birlikte kullanma.
-- Ürün görselleri: `urun-bosch-s5a08.png`, `urun-bosch-s5a.png`, `urun-varta-n70-efb.png`, `urun-procharge-aku.png`, `urun-procharge-efb70.png`, `urun-orbus-aku.png`, `urun-apec-motor.png`, `urun-lexron-inverter.png`, `urun-jumpstarter.png`, `urun-takviye-kablo.png`, `urun-bosch-silecek.png`.
-- Logolar: `logo-bosch.png`, `logo-varta-clarios.png`, `logo-procharge.png`, `logo-orbus.png`, `logo-lexron.png`.
-- İkonlar (`feats` için): gauge, clock, pin, tools, cycle, shield, battery, copper, section, sine, blade, clip, startstop, calendar, bolt, steps, sun, snow, rain, phone.
-
 ## Özel günler
 
-`konular.json` → `ozel_gunler` dışındaki şu günlerde normal konu yerine kısa bir kutlama/anma gönderisi yap (`hero` ve ürün yok; `kicker` + `h1/h2` + `sub`):
-18 Mart (anma), 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz (anma), 30 Ağustos, 29 Ekim, 10 Kasım (anma: "kutlu olsun" deme, sade ve saygılı yaz, turuncu yerine beyaz vurgu tercih et).
-Ramazan ve Kurban Bayramı tarihlerini o yıl için web aramasıyla doğrula; tahmin etme.
-Özel gün gönderisinde satış cümlesi yazma; hashtag en fazla 3.
+Normal içerik yerine kısa, sade bir kutlama/anma videosu (satış cümlesi yok, hashtag ≤ 3): 18 Mart (anma), 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz (anma), 30 Ağustos, 29 Ekim, 10 Kasım (anma: "kutlu olsun" deme; sade, `krem` ya da `gece` tema). Ramazan ve Kurban Bayramı tarihlerini web aramasıyla doğrula.
 
 ## Liste bitince
 
-`gonderiler` listesi bittiğinde yeni konu sen yazarsın:
-1. Son 30 günün `media_caption`'larını Windsor'dan oku; aynı konuyu tekrarlama.
-2. Mevsime uygun bir konu seç. Sütunlar (dönüşümlü kullan): bilgilendirme (akü bakımı, arıza belirtileri, doğru kullanım) · ürün tanıtımı (yukarıdaki ürün görselleri) · hizmet (test, yerinde değişim, pazar açık) · marin/karavan/elektrikli motor · inverter ve takviye ekipmanı.
-3. Haftada en fazla 2 ürün tanıtımı; ardışık iki gün aynı marka olmasın.
-4. `konular.json` biçiminde `post` + `caption` yaz, kurallara uy, üret, kontrol et, yayınla.
-5. Yazdığın yeni konuyu `konular.json` → `gonderiler` listesinin sonuna ekle ve commit et, böylece geçmiş kayıt altında kalır.
+1. Son 30 günün `media_caption`'larını oku; konu tekrarlama.
+2. Haftalık ritme göre o günün formatını seç, mevsime uygun konu yaz. Fikir havuzu: `konular.json` (v1) konuları, ürünler (assets/urun-*), hizmetler, marin/karavan/elektrikli motor, inverter, takviye ekipmanı.
+3. Haftada en fazla 2 ürün odaklı gün; ardışık iki gün aynı marka olmaz.
+4. Yazdığın günü `takvim.json` → `gunler` sonuna ekle, commit et.
