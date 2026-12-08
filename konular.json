@@ -1,6 +1,6 @@
 {
  "aciklama": "Fethiye Akü günlük Instagram konu takvimi. Gün indeksi = (bugün - baslangic).gün. Liste bitince KILAVUZ.md 'Liste bitince' bölümüne göre yeni konu üretilir.",
- "baslangic": "2026-12-10",
+ "baslangic": "2026-12-09",
  "ozel_gunler": {
   "2026-12-31": "yilbasi"
  },
@@ -94,34 +94,6 @@
    "caption": "Raflarımızdaki markaları yıllardır biz seçiyoruz. Kendi markamızı da aynı titizlikle hazırladık. ⚡\n\n**PROCHARGE Ultra Performance**\n✅ 2 yıl garanti\n✅ Yüksek marş gücü\n✅ Geniş amper seçeneği\n\nKendi markamız olduğu için arkasında da biz duruyoruz. Garanti için başka kapı aramazsınız.\n\nAracınıza uygun modeli birlikte seçelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#procharge #akü #fethiyeakü #fethiye #oto"
   },
   {
-   "slug": "Pazar_Acik",
-   "post": {
-    "badge": [
-     "AÇIK",
-     "HAFTANIN",
-     "7 GÜNÜ"
-    ],
-    "kicker": "AKÜ GÜN SEÇMEZ",
-    "h1": "PAZAR GÜNLERİ DE",
-    "h2": "HİZMETİNİZDEYİZ",
-    "sub": "Tatilde de açığız <o>|</o> Yolda kalmayın",
-    "feats": [
-     [
-      "tools",
-      "YERİNDE",
-      "AKÜ MONTAJI"
-     ],
-     [
-      "gauge",
-      "ÜCRETSİZ",
-      "AKÜ TESTİ"
-     ]
-    ],
-    "hero": "urun-procharge-efb70.png"
-   },
-   "caption": "Akü gün seçmez. Biz de seçmiyoruz. ⚡\n\nPazar günleri de açığız. Hafta içi fırsat bulamadıysanız ya da tatil günü aracınız çalışmadıysa kapımız açık.\n\n✅ Akü satışı ve montajı\n✅ Ücretsiz akü testi\n✅ Bulunduğunuz yere geliyoruz\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#fethiyeakü #akü #fethiye #pazar #oto"
-  },
-  {
    "slug": "Aku_Voltaj_Rehberi",
    "post": {
     "badge": [
@@ -153,6 +125,34 @@
     ]
    },
    "caption": "Evde multimetreniz varsa, akünüzün durumunu kabaca kendiniz görebilirsiniz. 🔍\n\nMotor kapalıyken ve araç en az birkaç saat durmuşken ölçün:\n\n🟢 12,6 – 12,7 V → tam dolu\n🟡 12,4 V → yaklaşık %75\n🟠 12,2 V → yarı dolu, şarj edilmeli\n🔴 12,0 V ve altı → boş\n\nMotor çalışırken 13,8 – 14,7 V arası görmelisiniz; bu, şarj sisteminin (alternatör) çalıştığını gösterir.\n\n⚠️ Voltaj tek başına yeterli değildir. Dolu görünen bir akü yük altında çökebilir. Kesin sonuç için yük testi gerekir, o da bizde ücretsiz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #multimetre #araçbakımı #oto"
+  },
+  {
+   "slug": "Pazar_Acik",
+   "post": {
+    "badge": [
+     "AÇIK",
+     "HAFTANIN",
+     "7 GÜNÜ"
+    ],
+    "kicker": "AKÜ GÜN SEÇMEZ",
+    "h1": "PAZAR GÜNLERİ DE",
+    "h2": "HİZMETİNİZDEYİZ",
+    "sub": "Tatilde de açığız <o>|</o> Yolda kalmayın",
+    "feats": [
+     [
+      "tools",
+      "YERİNDE",
+      "AKÜ MONTAJI"
+     ],
+     [
+      "gauge",
+      "ÜCRETSİZ",
+      "AKÜ TESTİ"
+     ]
+    ],
+    "hero": "urun-procharge-efb70.png"
+   },
+   "caption": "Akü gün seçmez. Biz de seçmiyoruz. ⚡\n\nPazar günleri de açığız. Hafta içi fırsat bulamadıysanız ya da tatil günü aracınız çalışmadıysa kapımız açık.\n\n✅ Akü satışı ve montajı\n✅ Ücretsiz akü testi\n✅ Bulunduğunuz yere geliyoruz\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#fethiyeakü #akü #fethiye #pazar #oto"
   },
   {
    "slug": "CCA_Nedir",
@@ -621,34 +621,6 @@
    "caption": "Yağmur yağdığında sileceğiniz camda iz bırakıyor, zıplıyor ya da gıcırdıyorsa değişim zamanı gelmiştir. 🌧️\n\n**BOSCH AEROECO**\n✅ Flat blade teknolojisi, cama eşit basınçla temas eder\n✅ Sessiz ve kararlı çalışır\n✅ Çoklu adaptörle çoğu araca uyar, montaj dakikalar sürer\n\n❄️ Kış ipucu: Buzlu camda sileceği çalıştırmayın, lastiği yırtılır. Önce camı çözün.\n\nAracınızın ölçüsünü söyleyin, uygun takımı seçelim. Montaj bizden.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#bosch #silecek #aeroeco #fethiyeakü #oto"
   },
   {
-   "slug": "Yeni_Yil_Kontrol",
-   "post": {
-    "badge": [
-     "2027",
-     "YENİ YIL",
-     "KONTROLÜ"
-    ],
-    "kicker": "YENİ YILA YOLDA KALMADAN",
-    "h1": "AKÜNÜZÜ",
-    "h2": "BİR TEST EDELİM",
-    "sub": "Kışın ortası <o>|</o> En çok akü biten dönem",
-    "feats": [
-     [
-      "gauge",
-      "ÜCRETSİZ",
-      "AKÜ TESTİ"
-     ],
-     [
-      "pin",
-      "YERİNDE",
-      "DEĞİŞİM"
-     ]
-    ],
-    "hero": "urun-bosch-s5a08.png"
-   },
-   "caption": "Ocak ve şubat, akülerin en çok bittiği aylar. Soğuk sabahlar, kısa günler, açık farlar ve ısıtma bir araya gelir. ❄️🔋\n\nYeni yıla yolda kalmadan girmek için akünüzü bir test ettirin. 2 dakika, ücretsiz.\n\nDeğişim gerekirse yerinde yapıyoruz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
-  },
-  {
    "slug": "Aku_Bitme_Isaretleri",
    "post": {
     "badge": [
@@ -686,8 +658,32 @@
    "caption": "Akü bir sabah birden ölmez. Haftalar önce haber verir. 🔋\n\n1️⃣ Marş eskisinden ağır dönüyor\n2️⃣ Farlar rölantide soluk, gaza basınca parlıyor\n3️⃣ Gösterge panelinde akü lambası yanıyor\n4️⃣ Araç birkaç gün durunca çalışmıyor\n5️⃣ Akü 3 yaşını geçti\n\nBiri bile varsa yolda kalmayı beklemeyin. Test bizde ücretsiz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #araçbakımı #fethiye #oto"
   },
   {
-   "slug": "_ozel_gun",
-   "not": "Bu gün konular.json > ozel_gunler içeriği yayınlanır."
+   "slug": "Yeni_Yil_Kontrol",
+   "post": {
+    "badge": [
+     "2027",
+     "YENİ YIL",
+     "KONTROLÜ"
+    ],
+    "kicker": "YENİ YILA YOLDA KALMADAN",
+    "h1": "AKÜNÜZÜ",
+    "h2": "BİR TEST EDELİM",
+    "sub": "Kışın ortası <o>|</o> En çok akü biten dönem",
+    "feats": [
+     [
+      "gauge",
+      "ÜCRETSİZ",
+      "AKÜ TESTİ"
+     ],
+     [
+      "pin",
+      "YERİNDE",
+      "DEĞİŞİM"
+     ]
+    ],
+    "hero": "urun-bosch-s5a08.png"
+   },
+   "caption": "Ocak ve şubat, akülerin en çok bittiği aylar. Soğuk sabahlar, kısa günler, açık farlar ve ısıtma bir araya gelir. ❄️🔋\n\nYeni yıla yolda kalmadan girmek için akünüzü bir test ettirin. 2 dakika, ücretsiz.\n\nDeğişim gerekirse yerinde yapıyoruz.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #fethiyeakü #kış #fethiye #oto"
   },
   {
    "slug": "Start_Stop_Neden_Ozel",
@@ -717,6 +713,10 @@
     ]
    },
    "caption": "Start-stop sistemli araçta motor her kırmızı ışıkta durur ve yeniden çalışır. Motor dururken klima fanı, ekran ve ışıklar aküden beslenir. 🔋\n\nBu, aküyü gün içinde onlarca kez boşaltıp doldurmak demek. Düz akü bu yükü kaldırmaz.\n\n▪️ Aracınız fabrikadan EFB ile geldiyse → EFB veya AGM\n▪️ Fabrikadan AGM ile geldiyse → mutlaka AGM\n\nDoğru tipi plakanızdan bakıp söyleyelim.\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#startstop #agm #efb #fethiyeakü #akü"
+  },
+  {
+   "slug": "_ozel_gun",
+   "not": "Bu gün konular.json > ozel_gunler içeriği yayınlanır."
   },
   {
    "slug": "Yerinde_Aku_Degisimi",

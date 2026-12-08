@@ -20,10 +20,10 @@ Instagram hesabı: **fethiyeaku** — Windsor.ai hesap id `17841437637328807`, c
 
 1. **Depoyu hazırla.** `sefatosun/fethiyeaku-instagram` deposunu push erişimiyle oturuma ekle (add_repo, access "push"), verilen komutla klonla. Chromium ve Playwright hazırdır; `playwright install` çalıştırma. PIL yoksa `pip install pillow --break-system-packages`.
 2. **Bugünü belirle.** Tarihi saat aracından al (Europe/Istanbul).
-3. **Bugün zaten paylaşıldı mı?** Windsor `get_fields` → `get_data` ile `instagram` connector'ından son 3 günün `timestamp`, `media_caption` alanlarını oku. Bugün tarihli bir gönderi zaten varsa hiçbir şey yayınlama, sadece "bugün zaten paylaşılmış" diye raporla ve bitir.
+3. **Bugün zaten paylaşıldı mı?** Windsor `get_fields` → `get_data` ile `instagram` connector'ından son 3 günün `timestamp`, `media_caption` alanlarını oku. Bugün tarihli bir feed gönderisi (IMAGE/CAROUSEL_ALBUM/REELS) zaten varsa hiçbir şey yayınlama, sadece "bugün zaten paylaşılmış" diye raporla ve bitir.
 4. **Konuyu seç.**
    - `konular.json` → `ozel_gunler` içinde bugünün tarihi varsa o özel günün içeriğini (`ozel_gun_icerik`) kullan. Listede o güne denk gelen `_ozel_gun` yer tutucusu atlanır.
-   - Yoksa: `index = (bugün − baslangic).gün`. `gonderiler[index]` varsa onu kullan.
+   - Yoksa: `index = (bugün − baslangic).gün`. `index` negatifse hiçbir şey yayınlama. `gonderiler[index]` varsa onu kullan (negatif indeksle listenin sonundan okuma yapma).
    - Liste bittiyse: aşağıdaki **"Liste bitince"** bölümüne göre yeni bir konu yaz.
 5. **Üret.**
    ```python
