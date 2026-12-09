@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] 2027'ye sorunsuz bir marşla girin. [pause] Akünüzü ölçtürün. Yeni yıla 2 dakikalık ücretsiz testle başlayın. [pause] Kutup başlarını temiz tutun. [pause] Bagajınızda takviye kablosu olsun. [pause] [warmly] Mutlu yıllar, Fethiye!",
+ "parcalar": [
+  [
+   0.08,
+   3.0
+  ],
+  [
+   3.76,
+   8.4
+  ],
+  [
+   8.944,
+   10.84
+  ],
+  [
+   11.2,
+   13.373
+  ],
+  [
+   14.0,
+   15.52
+  ]
+ ]
+}

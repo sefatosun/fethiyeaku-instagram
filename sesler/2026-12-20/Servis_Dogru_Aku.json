@@ -1,0 +1,20 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Doğru akü dört soruyla seçilir. [pause] Araç modeli, start-stop var mı, amper saat ve marş akımı, bir de kutup yönü. [pause] [warmly] Ruhsatı getirin, gerisi bizde.",
+ "parcalar": [
+  [
+   0.16,
+   2.8
+  ],
+  [
+   3.344,
+   9.453
+  ],
+  [
+   9.987,
+   12.16
+  ]
+ ]
+}

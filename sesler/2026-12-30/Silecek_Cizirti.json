@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Silecekleriniz cızırdıyor mu? [pause] Güneş ve soğuk, silecek lastiğini zamanla sertleştirir. [pause] İz bırakan silecek, yağmurda ve gece görüşü düşürür. [pause] Ses, iz ya da atlama varsa değişim zamanı. [pause] [warmly] Silecek de bizde.",
+ "parcalar": [
+  [
+   0.16,
+   1.96
+  ],
+  [
+   2.72,
+   6.267
+  ],
+  [
+   6.92,
+   10.347
+  ],
+  [
+   11.0,
+   14.12
+  ],
+  [
+   14.88,
+   16.24
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Akü ömrünü en çok ne kısaltır? [pause] A: sık sık tamamen boşalması. B: sık sık uzun yola çıkmak. Süreniz başladı. [pause] [warmly] Cevabınızı yorumlara yazın. Doğru cevap yarın burada.",
+ "parcalar": [
+  [
+   0.08,
+   2.6
+  ],
+  [
+   3.68,
+   10.92
+  ],
+  [
+   11.827,
+   15.44
+  ]
+ ]
+}

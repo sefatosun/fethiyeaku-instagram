@@ -1,0 +1,20 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Akü ışığı yandı. İlk şüpheli kim? [pause] A: akü. B: şarj sistemi, yani alternatör ve kayış. Süreniz başladı. [pause] [warmly] Cevabınızı yorumlara yazın. Doğru cevap yarın burada.",
+ "parcalar": [
+  [
+   0.08,
+   2.587
+  ],
+  [
+   3.36,
+   9.947
+  ],
+  [
+   10.867,
+   14.48
+  ]
+ ]
+}

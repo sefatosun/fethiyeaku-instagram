@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Karavanda priz nereden gelir? [pause] Lexron inverter, akünün 12 voltunu ev tipi prize çevirir. [pause] Karavan, tekne ya da elektrik kesintisi... aküden prize enerji isteyen herkes için. [pause] [warmly] İhtiyacınızı anlatın, doğrusunu birlikte seçelim.",
+ "parcalar": [
+  [
+   0.08,
+   2.08
+  ],
+  [
+   2.816,
+   6.8
+  ],
+  [
+   7.28,
+   13.4
+  ],
+  [
+   13.68,
+   16.88
+  ]
+ ]
+}

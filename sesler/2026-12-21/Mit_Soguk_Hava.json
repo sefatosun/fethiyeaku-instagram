@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Soğuk havada akü daha zor çalışır. Doğru mu? [pause] Gerçek. Soğuk, akünün içindeki kimyayı yavaşlatır. [pause] Akü daha az güç verir, soğuk motor da daha ağır döner. Marş daha çok güç ister. [pause] [warmly] Kış gelmeden akünüzü ölçtürün.",
+ "parcalar": [
+  [
+   0.16,
+   3.28
+  ],
+  [
+   3.84,
+   7.627
+  ],
+  [
+   8.36,
+   13.627
+  ],
+  [
+   14.24,
+   16.56
+  ]
+ ]
+}

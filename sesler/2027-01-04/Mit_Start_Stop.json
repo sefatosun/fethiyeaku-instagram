@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Start-stop'lu araca her akü olur. Sizce? [pause] Mit. EFB ya da AGM ister. [pause] Sıradan akü sık dur-kalkın yüküne dayanmaz. Çabuk yıpranır, start-stop da çalışmayabilir. [pause] [warmly] Aracınıza uygun aküyü birlikte bulalım.",
+ "parcalar": [
+  [
+   0.16,
+   3.36
+  ],
+  [
+   4.08,
+   7.36
+  ],
+  [
+   8.0,
+   13.808
+  ],
+  [
+   14.32,
+   16.72
+  ]
+ ]
+}

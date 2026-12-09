@@ -1,0 +1,20 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Akünüzü 2 dakikada ölçelim. [pause] Ücretsiz kontrolde akü sağlığına, marş gücüne, şarj sistemine ve kutup başlarına bakıyoruz. [pause] [warmly] Akünüz sağlamsa sağlam deriz. Uğrayın, ölçelim.",
+ "parcalar": [
+  [
+   0.08,
+   2.28
+  ],
+  [
+   2.688,
+   9.04
+  ],
+  [
+   9.52,
+   13.28
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Akü testi ne kadar sürer? [pause] Sadece 2 dakika. Üstelik ücretsiz. [pause] Akünün sağlığını, marş gücünü ve şarj sistemini ölçeriz. Sağlamsa sağlam deriz. [pause] [warmly] Uğrayın, 2 dakikada ölçelim.",
+ "parcalar": [
+  [
+   0.08,
+   1.787
+  ],
+  [
+   2.4,
+   5.067
+  ],
+  [
+   5.68,
+   11.48
+  ],
+  [
+   11.92,
+   13.92
+  ]
+ ]
+}

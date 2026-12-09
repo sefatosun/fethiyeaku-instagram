@@ -30,14 +30,24 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
    - `index = (bugün − baslangic).gün`. Negatifse hiçbir şey yapma. `gunler[index]` varsa onu kullan
      (özel günler, ör. 31 Aralık yılbaşı, listede kendi yerinde yazılıdır).
    - Liste bittiyse "Liste bitince" bölümüne göre yeni gün yaz, `gunler` sonuna ekle.
-5. **Üret.** `gonderiler/<tarih>/<tarih>_<slug>.mp4` zaten varsa (önceden üretilmiş) onu kullan. Yoksa:
+5. **Üret.** `gonderiler/<tarih>/<tarih>_<slug>.mp4` zaten varsa (önceden üretilmiş, seslendirmesi içinde) onu kullan. Yoksa:
    ```python
-   import sys, json; sys.path.insert(0, '<depo>')
+   import sys, json, glob; sys.path.insert(0, '<depo>')
    import formatlar as F
-   r = F.uret(gun, '<depo>/gonderiler/<tarih>', f'{tarih}_{gun["slug"]}')
+   ses = (glob.glob('<depo>/sesler/<tarih>/*.mp3') or [None])[0]   # varsa seslendirme
+   r = F.uret(gun, '<depo>/gonderiler/<tarih>', f'{tarih}_{gun["slug"]}', ses=ses)
    # r['video'] -> mp4, r['cover'] -> kapak jpg
    ```
-   Render ~1 dakika sürer.
+   Render 1–2 dakika sürer.
+
+   **Seslendirme (ElevenLabs).** Tüm Reels'ler **Fatih Yıldırım - Deep, Clear and Rich** sesiyle
+   (`voice_id 7VqWGAWwo2HMrylfKrcm`, model `eleven_v4`) seslendirilir; ton sakin, güven veren usta.
+   Metin `gun['seslendirme']`'dedir: her video bölümü için bir cümle grubu, aralarında `[pause]`
+   (bölüm sayısı = `len(F.nominal_segmentler(veri, format))`; reels 5, mit/rakam/vitrin 4, tahmin/hizmet 3).
+   Seslendirme varsa video bölümleri sese göre uzar (genelde 18–26 sn), yazılar cümlelerle aynı anda gelir.
+   Bu bulut ortamı ElevenLabs dosya sunucusuna erişemediği için sesler önceden, kullanıcıyla birlikte
+   üretilip `sesler/<tarih>/` altına konur. Bugün için ses dosyası yoksa videoyu sessiz üret, yayınla ve
+   raporda "seslendirme yok" diye belirt (ElevenLabs'te kendin ses üretmeye çalışma — kredi harcar ve dosyayı alamazsın).
 6. **Kontrol et.** `F.kontrol(gun, '/tmp/kontrol', slug)` formatın kritik anlarını (`F.KONTROL[format]`) JPEG olarak verir; hepsine Read ile bak. Yazı taşması, üst üste binme, boş sahne olmamalı. Sorun varsa metni kısaltıp yeniden üret; düzelemiyorsa yayınlama, raporla. Kontrol karelerini commit etme.
 7. **Commit + push** (sadece `.mp4` ve `_kapak.jpg`; mesaj `<tarih> <slug>`).
 8. **Herkese açık adres.**

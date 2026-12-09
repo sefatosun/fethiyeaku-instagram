@@ -697,6 +697,11 @@ def uret(gun, klasor, slug, ses=None, parcalar=None):
     if f == 'cizim':  # eski statik format artık adım Reels'i olarak işlenir
         f = 'reels'
     k = pathlib.Path(klasor).resolve(); k.mkdir(parents=True, exist_ok=True)
+    if ses and parcalar is None:  # sesin yanındaki .json'da kelime zamanlarından çıkarılmış bölümler olabilir
+        import json as _j
+        js = pathlib.Path(ses).with_suffix('.json')
+        if js.exists():
+            parcalar = _j.loads(js.read_text(encoding='utf-8')).get('parcalar')
     if ses:
         import seslendirme as S
         harita, sure, mix = S.hazirla(ses, nominal_segmentler(d, f), k / (slug + '_ses.wav'), parcalar)

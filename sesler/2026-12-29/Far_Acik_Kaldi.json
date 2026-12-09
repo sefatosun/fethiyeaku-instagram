@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Farı açık unuttunuz, akü bitti mi? [pause] Panik yok. Takviye kablosu ya da jump starter ile çalıştırın. [pause] Sonra uzun sürün. Kısa yol aküyü doldurmaz. [pause] Bir de test ettirin. Tamamen boşalmak akü için yıpratıcıdır. [pause] [warmly] Ücretsiz test, sadece 2 dakika.",
+ "parcalar": [
+  [
+   0.16,
+   2.4
+  ],
+  [
+   3.008,
+   6.88
+  ],
+  [
+   7.44,
+   10.8
+  ],
+  [
+   11.12,
+   15.08
+  ],
+  [
+   15.36,
+   18.08
+  ]
+ ]
+}

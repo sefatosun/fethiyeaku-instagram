@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Kutup başında beyaz bir toz mu var? [pause] Bu bir oksit. Akü gazı ve nem bu tabakayı oluşturur. [pause] Oksit akımın geçişini zorlaştırır, marş ağır döner. [pause] Temizlik basit: kontak kapalı, eldivenle, tel fırça ve karbonatlı suyla. [pause] [warmly] Emin değilseniz gelin, birlikte bakalım.",
+ "parcalar": [
+  [
+   0.08,
+   2.752
+  ],
+  [
+   3.6,
+   7.36
+  ],
+  [
+   7.92,
+   11.96
+  ],
+  [
+   12.368,
+   18.12
+  ],
+  [
+   18.4,
+   20.64
+  ]
+ ]
+}

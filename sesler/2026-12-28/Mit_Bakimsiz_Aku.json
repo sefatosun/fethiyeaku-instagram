@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Bakım gerektirmeyen akü hiç kontrol istemez. Sizce? [pause] Mit. Su istemez, ama kontrol ister. [pause] Şarj seviyesi, marş gücü ve kutup başları yine de düzenli kontrol edilmeli. [pause] [warmly] Yılda bir, ücretsiz test yeter.",
+ "parcalar": [
+  [
+   0.16,
+   4.0
+  ],
+  [
+   4.56,
+   7.84
+  ],
+  [
+   8.48,
+   13.72
+  ],
+  [
+   14.24,
+   16.72
+  ]
+ ]
+}

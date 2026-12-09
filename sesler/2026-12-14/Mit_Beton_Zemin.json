@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Akü beton zemine konursa boşalır. Sizce? [pause] Mit. Eski kasalarda öyleydi, bugün değil. [pause] Bugünkü plastik kasalarda zeminin etkisi yok. Aküyü asıl boşaltan, şarj edilmeden uzun süre beklemesi. [pause] [warmly] Bu efsaneyi siz de duymuş muydunuz?",
+ "parcalar": [
+  [
+   0.08,
+   3.44
+  ],
+  [
+   4.0,
+   7.28
+  ],
+  [
+   7.84,
+   14.64
+  ],
+  [
+   15.28,
+   17.44
+  ]
+ ]
+}

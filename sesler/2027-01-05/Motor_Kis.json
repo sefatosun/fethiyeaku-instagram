@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Motorunuz kışın yatıyor mu? [pause] Motosiklet aküsü küçüktür, beklerken çabuk biter. [pause] Uzun beklemede akıllı şarj cihazı aküyü dolu tutar. [pause] Baharda ilk sürüşten önce mutlaka ölçtürün. [pause] [warmly] Motor aküsü de bizde.",
+ "parcalar": [
+  [
+   0.08,
+   1.72
+  ],
+  [
+   2.36,
+   5.547
+  ],
+  [
+   6.08,
+   9.536
+  ],
+  [
+   10.0,
+   13.12
+  ],
+  [
+   13.28,
+   14.88
+  ]
+ ]
+}

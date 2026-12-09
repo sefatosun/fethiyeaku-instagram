@@ -1,0 +1,20 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Akü en çok hangi anda zorlanır? [pause] A: soğuk bir sabah, ilk marş. B: yazın klima açık giderken. Süreniz başladı. [pause] [warmly] Cevabınızı yorumlara yazın. Doğru cevap yarın burada.",
+ "parcalar": [
+  [
+   0.08,
+   2.347
+  ],
+  [
+   3.36,
+   10.427
+  ],
+  [
+   11.267,
+   14.88
+  ]
+ ]
+}

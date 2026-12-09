@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Elektrikli motorunuzun menzili mi düştü? [pause] Orbus, elektrikli motor ve bisiklet aküsü. Fethiye Akü, Orbus yetkili satış noktası. [pause] Akü her şarjda biraz yıpranır. Ölçer, değişim gerekiyor mu söyleriz. [pause] [warmly] Orbus için uğrayın.",
+ "parcalar": [
+  [
+   0.08,
+   2.8
+  ],
+  [
+   3.472,
+   9.52
+  ],
+  [
+   10.272,
+   15.067
+  ],
+  [
+   15.888,
+   17.12
+  ]
+ ]
+}

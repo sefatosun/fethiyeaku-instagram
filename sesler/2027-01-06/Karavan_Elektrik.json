@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Karavanda elektrik nasıl işler? [pause] Akü, enerjiyi 12 volt olarak depolar. [pause] İnverter bunu ev tipi prize çevirir. [pause] Lityum ya da derin döngü akü, kampı uzatır. [pause] [warmly] Karavan sisteminizi birlikte kuralım.",
+ "parcalar": [
+  [
+   0.08,
+   2.56
+  ],
+  [
+   3.232,
+   6.28
+  ],
+  [
+   6.624,
+   9.12
+  ],
+  [
+   9.68,
+   13.0
+  ],
+  [
+   13.44,
+   15.76
+  ]
+ ]
+}

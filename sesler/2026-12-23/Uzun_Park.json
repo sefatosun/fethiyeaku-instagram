@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Arabanız haftalardır yatıyor mu? [pause] Beklerken de tüketir. Alarm, saat ve elektronik modüller az da olsa akım çeker. [pause] Arada beş dakika çalıştırmak yetmez. [pause] Çözüm: akıllı şarj cihazı ya da düzenli uzun sürüş. [pause] [warmly] Dönünce önce akünüzü ölçtürün.",
+ "parcalar": [
+  [
+   0.08,
+   2.08
+  ],
+  [
+   2.704,
+   8.44
+  ],
+  [
+   8.768,
+   11.08
+  ],
+  [
+   11.36,
+   15.6
+  ],
+  [
+   15.92,
+   18.32
+  ]
+ ]
+}

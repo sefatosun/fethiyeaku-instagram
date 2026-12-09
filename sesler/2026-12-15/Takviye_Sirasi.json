@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Takviye yaparken bu sırayı unutmayın. [pause] Önce artılar: kırmızı kablo önce bitmiş akünün artısına, sonra dolu akünün artısına. [pause] Sonra eksi: siyah kablo, dolu akünün eksisine. [pause] Son uç, bitmiş aracın boyasız metal aksamına. [pause] [warmly] Bagajınızda takviye kablosu olsun. Videoyu kaydedin.",
+ "parcalar": [
+  [
+   0.08,
+   2.48
+  ],
+  [
+   3.0,
+   9.44
+  ],
+  [
+   9.92,
+   13.76
+  ],
+  [
+   14.24,
+   17.44
+  ],
+  [
+   17.92,
+   21.52
+  ]
+ ]
+}

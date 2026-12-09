@@ -1,0 +1,28 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Tekneniz kışı limanda mı geçiriyor? [pause] Aküyü tam şarjla bırakın. Yarı boş bekleyen akü kışı zor geçirir. [pause] Ana şalteri kapatın. Küçük tüketimler bile haftalarca birikir. [pause] Ayda bir voltajı ölçün, düşmüşse şarj edin. [pause] [warmly] Marin akü için bize sorun.",
+ "parcalar": [
+  [
+   0.08,
+   2.107
+  ],
+  [
+   2.64,
+   7.307
+  ],
+  [
+   7.92,
+   11.947
+  ],
+  [
+   12.6,
+   15.691
+  ],
+  [
+   16.32,
+   18.08
+  ]
+ ]
+}

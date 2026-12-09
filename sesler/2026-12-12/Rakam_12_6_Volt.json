@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Tam dolu bir akü kaç volt gösterir? [pause] Cevap: 12,6 volt. Motor kapalı, dinlenmiş bir akü için. [pause] Değer düştükçe şarj azalır. 12 volt civarı, akü boşalmış demektir. [pause] [warmly] Akünüzü ücretsiz ölçelim. Fethiye Akü'ye uğrayın.",
+ "parcalar": [
+  [
+   0.08,
+   3.0
+  ],
+  [
+   3.504,
+   9.0
+  ],
+  [
+   9.36,
+   14.72
+  ],
+  [
+   15.44,
+   18.8
+  ]
+ ]
+}

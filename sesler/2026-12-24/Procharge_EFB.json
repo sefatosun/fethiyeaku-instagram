@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Fethiye Akü'nün kendi markası... [pause] Procharge EFB. İki yıl garantili. [pause] Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. Muhatabınız hep aynı. [pause] [warmly] Procharge için dükkânımıza uğrayın.",
+ "parcalar": [
+  [
+   0.08,
+   2.2
+  ],
+  [
+   2.736,
+   5.56
+  ],
+  [
+   5.904,
+   11.48
+  ],
+  [
+   11.76,
+   14.0
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "ses": "Fatih Yıldırım - Deep, Clear and Rich",
+ "voice_id": "7VqWGAWwo2HMrylfKrcm",
+ "model": "eleven_v4",
+ "metin": "[calmly] Bir akünün içinde kaç hücre var? [pause] Altı hücre. Her biri yaklaşık 2,1 volt. [pause] Altısı seri bağlanınca 12,6 volt eder. Bir hücre zayıflarsa akünün tamamı güç kaybeder. [pause] [warmly] Hücreleri test edelim. Fethiye Akü'ye uğrayın.",
+ "parcalar": [
+  [
+   0.16,
+   2.36
+  ],
+  [
+   3.2,
+   6.92
+  ],
+  [
+   7.68,
+   14.907
+  ],
+  [
+   15.507,
+   18.4
+  ]
+ ]
+}
