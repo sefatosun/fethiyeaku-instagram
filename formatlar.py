@@ -453,7 +453,7 @@ document.fonts.ready.then(function(){fit();window.zaman(0);window.__hazir=true;}
 """
 
 
-def reels_html(d, fmt='reels'):
+def reels_html(d, fmt='reels', sure=15.0):
     """Tüm video formatları için ortak 15 sn'lik çerçeve.
     fmt: reels | mit | rakam | tahmin | vitrin | hizmet  (alanlar: takvim.json ve KILAVUZ.md)"""
     W, H = 1080, 1920
@@ -503,9 +503,9 @@ def reels_html(d, fmt='reels'):
 .olc *{animation:none!important}
 .bg{position:absolute;inset:0;background:linear-gradient(170deg,%(z1)s,%(z2)s)}
 .st{position:absolute;inset:-300px;opacity:.06;background:repeating-linear-gradient(135deg,%(yz)s 0 4px,transparent 4px 120px);
-  animation:cizgi 15s linear both}
-.blob{position:absolute;border-radius:50%%;filter:blur(70px);animation:kay 15s linear both}
-.ilerleme{position:absolute;left:0;top:0;height:12px;background:var(--ac);animation:bar 15s linear both;z-index:5}
+  animation:cizgi %(sure)ss linear both}
+.blob{position:absolute;border-radius:50%%;filter:blur(70px);animation:kay %(sure)ss linear both}
+.ilerleme{position:absolute;left:0;top:0;height:12px;background:var(--ac);animation:bar %(sure)ss linear both;z-index:5}
 .logo{position:absolute;left:90px;top:96px;height:110px;z-index:5}
 .etk{position:absolute;right:90px;top:124px;z-index:5;background:var(--ac);color:%(etr)s;font-weight:700;letter-spacing:4px;
   font-size:26px;padding:14px 26px;border-radius:999px}
@@ -563,7 +563,7 @@ def reels_html(d, fmt='reels'):
 .md{display:flex;align-items:center;gap:22px;font-size:calc(var(--f)*48px);font-weight:600;color:var(--yz);margin-top:18px}
 .tik{flex:none;width:62px;height:62px;border-radius:50%%;background:var(--ac);color:%(etr)s;display:flex;align-items:center;
   justify-content:center;font-size:36px;font-weight:800}
-""" % dict(ac=ac, yz=yz, z1=z1, z2=z2, alt=alt, etr='#12203a' if ac in ('#FDE047', '#ffd23f') else '#ffffff')
+""" % dict(sure='%.2f' % sure, ac=ac, yz=yz, z1=z1, z2=z2, alt=alt, etr='#12203a' if ac in ('#FDE047', '#ffd23f') else '#ffffff')
     bc = 'rgba(242,137,47,.16)' if koyu else 'rgba(255,255,255,.09)'
     blobs = ('<div class="blob" style="left:-120px;top:520px;width:520px;height:520px;background:%s"></div>'
              '<div class="blob" style="right:-160px;top:1280px;width:600px;height:600px;background:%s"></div>' % (bc, bc))
@@ -573,35 +573,64 @@ def reels_html(d, fmt='reels'):
 
 
 _FRAME = r'''
-import sys, subprocess
+import sys, json, subprocess
 from playwright.sync_api import sync_playwright
 html, out, sure, fps = sys.argv[1], sys.argv[2], float(sys.argv[3]), int(sys.argv[4])
+harita = json.loads(sys.argv[5]) if len(sys.argv) > 5 else None   # [[n0,n1,r0,r1], ...] saniye
+def nominal(r):
+    if not harita:
+        return r
+    for n0, n1, r0, r1 in harita:
+        if r < r1 or (n0, n1, r0, r1) == tuple(harita[-1]):
+            d = r - r0; h = (n1 - n0) - 0.4
+            if d <= h: return n0 + d                     # giriş ve iç animasyonlar normal hızda
+            if r >= r1 - 0.4: return n1 - (r1 - r)       # çıkış animasyonu
+            return n0 + h                                # ses bitene kadar bekle
+    return harita[-1][1]
 n = int(sure * fps)
 ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(fps), '-i', '-',
     '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
     '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+JS = """([r, t]) => { const G = new Set(['cizgi','kay','bar','yuz','nabiz']);
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = G.has(a.animationName) ? r : t; }); window.zaman(t); }"""
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=['--force-color-profile=srgb', '--font-render-hinting=none'])
     pg = b.new_page(viewport={'width': 1080, 'height': 1920}, device_scale_factor=1)
     pg.goto('file://' + html); pg.wait_for_function('window.__hazir === true'); pg.wait_for_timeout(300)
     for i in range(n):
-        t = i * 1000.0 / fps
-        pg.evaluate('t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); window.zaman(t); }', t)
+        r = i / fps
+        pg.evaluate(JS, [r * 1000.0, nominal(r) * 1000.0])
         ff.stdin.write(pg.screenshot(type='jpeg', quality=92, clip={'x': 0, 'y': 0, 'width': 1080, 'height': 1920}))
     b.close()
 ff.stdin.close(); sys.exit(ff.wait())
 '''
 
 
-def reels_render(d, out_mp4, sure=15.0, fps=30, fmt='reels'):
+def nominal_segmentler(d, fmt='reels'):
+    """Videonun bölümleri (nominal saniye): [(t0, t1), ...] — kapanış dahil."""
+    seg = [(x['t0'], x['t1']) for x in SEG[fmt](d)]
+    return seg + [(seg[-1][1], 15.0)]
+
+
+def reels_render(d, out_mp4, sure=15.0, fps=30, fmt='reels', harita=None, ses=None):
+    """harita: [[n0,n1,r0,r1],...] (seslendirmeye göre uzatılmış zaman), ses: videoya eklenecek wav/mp3."""
+    import json
     out_mp4 = pathlib.Path(out_mp4).resolve()
     tmp = out_mp4.with_name(out_mp4.stem + '.tmp.mp4')
     html = out_mp4.with_suffix('.html')
-    html.write_text(reels_html(d, fmt), encoding='utf-8')
+    html.write_text(reels_html(d, fmt, sure), encoding='utf-8')
     sc = pathlib.Path(tempfile.gettempdir()) / '_reels_frame.py'
     sc.write_text(_FRAME, encoding='utf-8')
-    subprocess.run([sys.executable, str(sc), str(html), str(tmp), str(sure), str(fps)], check=True)
+    arg = [sys.executable, str(sc), str(html), str(tmp), str(sure), str(fps)]
+    if harita:
+        arg.append(json.dumps(harita))
+    subprocess.run(arg, check=True)
+    if ses:
+        tmp2 = out_mp4.with_name(out_mp4.stem + '.tmp2.mp4')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(tmp), '-i', str(ses), '-map', '0:v', '-map', '1:a',
+                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', '%.3f' % sure, '-movflags', '+faststart', str(tmp2)], check=True)
+        tmp.unlink(); tmp = tmp2
     tmp.rename(out_mp4)
     return out_mp4
 
@@ -660,14 +689,21 @@ def _shoot(items, klasor):
     return [j[1] for j in jobs]
 
 
-def uret(gun, klasor, slug):
+def uret(gun, klasor, slug, ses=None, parcalar=None):
     """gun: {'format': ..., 'veri': {...}} — bkz. takvim.json.
-    Her format 15 sn'lik 1080x1920 Reels videosu üretir; aynı video hikaye olarak da paylaşılır."""
+    1080x1920 Reels videosu üretir; aynı video hikaye olarak da paylaşılır.
+    ses: ElevenLabs seslendirmesi (mp3/wav). Verilirse bölümler sese göre uzar, yazılar cümlelerle eşleşir."""
     f, d = gun['format'], gun['veri']
     if f == 'cizim':  # eski statik format artık adım Reels'i olarak işlenir
         f = 'reels'
     k = pathlib.Path(klasor).resolve(); k.mkdir(parents=True, exist_ok=True)
-    mp4 = reels_render(d, k / (slug + '.mp4'), fmt=f)
+    if ses:
+        import seslendirme as S
+        harita, sure, mix = S.hazirla(ses, nominal_segmentler(d, f), k / (slug + '_ses.wav'), parcalar)
+        mp4 = reels_render(d, k / (slug + '.mp4'), sure=sure, fmt=f, harita=harita, ses=mix)
+        pathlib.Path(mix).unlink(missing_ok=True)
+    else:
+        mp4 = reels_render(d, k / (slug + '.mp4'), fmt=f)
     (k / (slug + '.html')).unlink(missing_ok=True)
     cover = reels_kare(d, 1500 if f != 'mit' else 2000, k / (slug + '_kapak.jpg'), fmt=f)
     return {'feed': [], 'story': None, 'video': str(mp4), 'cover': str(cover)}
