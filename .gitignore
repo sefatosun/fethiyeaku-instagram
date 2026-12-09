@@ -3,3 +3,6 @@ __pycache__/
 *.html
 *.png
 !assets/*.png
+*.tmp.mp4
+*.tmp2.mp4
+*_ses.wav
