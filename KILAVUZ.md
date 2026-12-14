@@ -26,6 +26,9 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
 1. **Depoyu hazırla.** `sefatosun/fethiyeaku-instagram`'ı push erişimiyle ekle (add_repo, access "push") ve verilen komutla klonla. Chromium, Playwright ve ffmpeg hazırdır; `playwright install` çalıştırma.
 2. **Bugünü belirle** (Europe/Istanbul, saat aracından).
 3. **Bugün zaten paylaşıldı mı?** Windsor `get_fields` → `get_data` (connector `instagram`) ile son 3 günün `timestamp`, `media_type`, `media_caption` alanlarını oku. Bugün tarihli bir REELS/IMAGE/CAROUSEL_ALBUM varsa hiçbir şey yayınlama; "bugün zaten paylaşılmış" diye raporla ve bitir.
+   `get_data` önbellekten gelebildiği için az önce çıkmış bir gönderiyi göstermeyebilir; kesin cevap için
+   Windsor `get_action_history` (connector `instagram`, account `17841437637328807`) ile bugün
+   `succeeded: true` dönen bir `create_video_post` var mı diye de bak.
 4. **Günü seç** (`takvim.json`):
    - `index = (bugün − baslangic).gün`. Negatifse hiçbir şey yapma. `gunler[index]` varsa onu kullan
      (özel günler, ör. 31 Aralık yılbaşı, listede kendi yerinde yazılıdır).
@@ -56,7 +59,18 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
 9. **Yayınla** (Windsor `execute_action`, connector `instagram`, account `17841437637328807`):
    - `create_video_post`: `video_url` = mp4 adresi, `caption` = günün caption'ı, `cover_url` = kapak jpg adresi, `share_to_feed` = true.
    - `create_story`: `video_url` = aynı mp4.
-   - Hata olursa bir kez tekrar dene; olmazsa diğerini yine de dene ve raporla. Aynı videoyu iki kez yayınlama.
+   - **Hata olursa bekleyip tekrar dene.** Instagram'ın medya indirme/işleme tarafı zaman zaman geçici olarak
+     arıza verir ve "An unknown error has occurred" / "Unexpected response from the Instagram API" döner.
+     Bu, dosya ya da adres bozuk demek DEĞİLDİR: 14 Aralık 2026'da aynı dosya 08:53–08:55 arası dört kez
+     reddedildi, 13:35'te ilk denemede yayınlandı. Bu yüzden hemen pes etme, şu pencereyi uygula:
+     1. deneme başarısızsa **5 dakika bekle**, aynı adresle tekrar dene.
+     2. yine olmazsa **10 dakika daha bekle**, bir kez daha dene (toplam ~20 dakikalık pencere, 3 deneme).
+     Beklerken video üretme ya da adres değiştirme; sorun karşı tarafta.
+   - Üç deneme de başarısızsa yedek adresi (`raw.githubusercontent.com`) bir kez dene, sonra dur ve raporla.
+   - `create_video_post` ve `create_story` ayrı ayrı denenir: biri başarısızsa diğerini yine de dene.
+   - **Aynı videoyu iki kez yayınlama.** Her denemeden önce, önceki denemenin aslında başarılı olup olmadığını
+     Windsor `get_action_history` ile doğrula (connector `instagram`, account `17841437637328807`); orada
+     `succeeded: true` görünen bir `create_video_post` varsa tekrar yayınlama.
 10. **Tahmin günü cevabı.** Dün `format` = `tahmin` ise: Windsor `get_data` ile dünkü gönderinin `media_id`'sini bul, `create_comment` ile
     `"✅ Doğru cevap: {veri.cevap}! {veri.cevap_aciklama} Bilenleri tebrik ederiz 👏"` yaz. Bunu bugünkü yayından sonra yap.
 11. **Raporla** (Türkçe, kısa): konu, Reels ve hikaye yayınlandı mı (media id), hata varsa ne. Kapak JPEG'ini SendUserFile ile ekle.
@@ -115,3 +129,14 @@ Normal içerik yerine kısa, sade bir kutlama/anma videosu (satış cümlesi yok
 2. Haftalık ritme göre o günün formatını seç, mevsime uygun konu yaz. Fikir havuzu: `konular.json` (v1) konuları, ürünler (assets/urun-*), hizmetler, marin/karavan/elektrikli motor, inverter, takviye ekipmanı.
 3. Haftada en fazla 2 ürün odaklı gün; ardışık iki gün aynı marka olmaz.
 4. Yazdığın günü `takvim.json` → `gunler` sonuna ekle, commit et.
+
+## Yedek yayın görevi
+
+Sabahki görevin yanında, her gün **10:31**'de çalışan bir yedek zamanlanmış görev vardır:
+"Fethiye Akü yedek yayın kontrolü". Görevi tek: bugün yayın çıkmış mı diye bakmak, çıkmışsa
+hiçbir şey yapmamak, çıkmamışsa o günün hazır videosunu yayınlamak.
+
+Sabahki görev yayını başarıyla yaptıysa yedek görev sessizce biter. Bu yüzden sabahki görevin
+"yayınlayamadım" diye bitirmesi artık günü kaybettirmez. Her iki görev de yayından önce
+`get_action_history` ile bugün başarılı bir `create_video_post` olup olmadığını doğrular;
+çift yayını önleyen tek koruma budur.
