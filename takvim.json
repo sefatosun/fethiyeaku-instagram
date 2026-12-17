@@ -288,7 +288,7 @@
    "veri": {
     "tema": "turuncu",
     "kanca": "Doğru akü",
-    "kanca2": "4 soruyla seçilir",
+    "kanca2": "nasıl seçilir?",
     "kanca_sahne": "dukkan",
     "baslik": "Seçerken bakıyoruz",
     "maddeler": [
@@ -302,7 +302,7 @@
     "son_sahne": "usta_aku"
    },
    "caption": "Akü seçmek \"en büyüğünü taksın\" kadar basit değil 🔍\n\nDoğru aküyü 4 soruyla seçiyoruz:\n✅ Araç modeli\n✅ Start-stop var mı?\n✅ Ah ve CCA değeri\n✅ Kutup yönü\n\nBosch, Varta, Orbus ve kendi markamız Procharge arasından aracınıza uygun olanı birlikte buluruz.\n\nAkünüzü değiştirirken size bunlar soruldu mu? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #aküseçimi #fethiyeakü #fethiye #oto",
-   "seslendirme": "[calmly] Doğru akü dört soruyla seçilir. [pause] Araç modeli, start-stop var mı, amper saat ve marş akımı, bir de kutup yönü. [pause] [warmly] Ruhsatı getirin, gerisi bizde."
+   "seslendirme": "[calmly] Doğru akü nasıl seçilir? [pause] Dört şeye bakıyoruz. [pause] Araç modeli. [pause] Start-stop var mı? [pause] Amper saat ve marş akımı. [pause] Bir de kutup yönü. [pause] [warmly] Ruhsatı getirin, gerisi bizde."
   },
   {
    "slug": "Mit_Soguk_Hava",
