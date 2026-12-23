@@ -12,7 +12,7 @@ function pA(t){const z=mix(1.18,1,sm(t/1.6));return G(`translate(540,800) scale(
   G(`translate(${mix(1500,950,bk((t-1)/.45))},1130) scale(.92)`,usta({t,agiz:AC(t)>.05?'konus':'gul',ac:AC(t),arka:kotU,bx:-12,by:-4,kas:[-8,-6],rot:-4+S(t*3)*3,on:uzuv('M-190,330Q-330,350 -300,170','#efe0bd',74)+el_(-298,100,-14+S(t*7)*7,'#d79a70','acik',1.25)})))}
 function pB(t){const lt=t-4.7,yil=Math.round(mix(1975,2026,sm((lt-1.9)/2.0))),e=1-ar(lt,2.6,3.9);
  const ic=R(0,0,1080,1920,'#d9a85a')+R(0,900,1080,1020,'#7a8f7f')+R(0,886,1080,28,'#f0dfb4')+P(rr(60,545,960,120,14),'#7b4a2c')+BY(540,633,e>.5?'OTO ÖNDER':'FETHİYE AKÜ','#fff3da',78)+R(0,1330,1080,600,'#8a7a68')+
-  G('translate(330,1330) scale(.8)',araba({c:'#7fae9c',kaput:1}))+
+  rafP(e)+
   G('translate(770,885) scale(1.02)',usta({t,arka:kotU,sakal:e>.5?'#4c2f22':undefined,agiz:'gul',kas:[-6,-4],bx:-8,rot:S(t*3)*3,on:uzuv('M-190,330Q-320,400 -240,430','#efe0bd',74)+(e<.5?F('b75',-210,560,340):P(rr(-370,340,300,190,12),'#4a4038')+P(rr(-340,312,44,34,6),'#c23a2e',{w:6})+P(rr(-144,312,44,34,6),'#2b2b33',{w:6}))+el_(-222,480,0,'#d79a70','yumruk',1.15)+uzuv('M205,320Q240,470 60,480','#efe0bd',74)+el_(20,490,80,'#d79a70','yumruk',1.15)}));
  return `<g style="filter:sepia(${e*.95}) saturate(${mix(1,.75,e)})">${ic}</g>`+G(`translate(540,400) scale(${1+(lt>1.9&&lt<3.9?.05*Math.abs(S(t*18)):0)})`,P(rr(-330,-150,660,270,40),'#26333d')+BY(0,60,yil,'#ffd23f',210))+(lt>3.9?patla(540,390,560,cl((lt-3.9)/.6)):'')}
 // montaj elleri + akü
@@ -45,3 +45,9 @@ function pI(t){const lt=t-26.8;return G(`translate(540,900) scale(${mix(1.1,1,sm
 PL=[[0,4.7,pA],[4.7,10.3,pB],[10.3,12.35,pC],[12.35,14.55,pD],[14.55,16.05,pE],[16.05,17.5,pE2],[17.5,19.5,pF],[19.5,22,pG],[22,26.8,pH],[26.8,99,pI]];
 AL=[[.75,2.95,'Fethiye Akü’nün|kendi markası',1],[2.95,4.6,'Fethiye’nin ilk ve tek|akü markası!',1],[4.8,6.7,'1975 yılından|bu yana',1],[6.7,8.4,'biriken|tecrübemizle,'],[8.4,10.2,'bu markayı|biz oluşturduk.',1],[19.7,21.4,'Her birinin|Procharge’ı var.',1],[21.45,22.9,'Kendi markamız|olduğu için'],[22.9,25.15,'arkasında doğrudan|biz duruyoruz.',1],[25.4,26.75,'Muhatabınız|hep aynı.'],[27,28,'Procharge için',1]];
 
+
+function rafP(e){const kutu=(x,y,w,h,c,ad)=>P(rr(x,y-h,w,h,8),c,{w:7})+R(x+10,y-h*.62,w-20,h*.34,'#f3e2b8')+T(x+w/2,y-h*.36,ad,22);
+return P(rr(50,820,470,530,12),'#7b4a2c')+R(72,842,426,486,'#5a3420')+[1000,1165,1328].map(y=>P(rr(50,y,470,22,5),'#a56a3b',{w:6})).join('')+
+kutu(80,1000,120,120,'#c98a4b','FİLTRE')+kutu(210,1000,130,95,'#4f8078','BUJİ')+kutu(350,1000,140,125,'#c5442f','BALATA')+
+kutu(80,1165,150,105,'#2c5f9e','KAYIŞ')+P(el(300,1122,40),'#4a4f55')+P(el(300,1122,17),'#5a3420',{w:6})+kutu(355,1165,135,115,'#e8b23c','FAR')+
+(e<.5?F('b60',145,1330,118)+F('e60',280,1330,130)+F('b75',415,1330,140):[85,220,355].map(x=>P(rr(x,1236,120,92,8),'#4a4038')+P(rr(x+12,1220,24,20,4),'#c23a2e',{w:5})+P(rr(x+84,1220,24,20,4),'#2b2b33',{w:5})).join(''))}
