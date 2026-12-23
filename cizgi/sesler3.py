@@ -1,0 +1,32 @@
+from sesk import *
+o=V('takviye',20.8);g='2026-12-25';o.ses(g,0,10.7,1.9);o.ses(g,11.3,14.95,15.5)
+o.e(.15,pop(500),.3);o.e(.5,cizz(.35),.06);o.e(.95,cizz(.3),.06);o.e(1.35,pop(700),.3)
+for c in(1.9,4.6,8,11.35,15.4):o.e(c-.14,wh(),.22)
+for c in(5.05,8.1):o.e(c,pop(380),.35);o.e(c+.05,zil(880 if c<6 else 1175,.6),.14)
+for c in(7.0,10.3):o.e(c,cizz(.3),.05)
+for i in range(3):o.e(12.5+i*.95,tik(),.5);o.e(12.5+i*.95,zil(660,.3),.16)
+for i in range(12):o.e(12.5+i*.2375,tik(),.1)
+o.e(15.35,zil(1319,1.1),.25);final(o,18.6);o.muzik(.1,AK2,112);o.yaz()
+o=V('cca',19.6);g='2026-12-26';o.ses(g,0,15.15,1.9)
+o.e(0,fis(5.4),.10);o.e(13.0,fis(1.6),.05)
+for i in range(9):o.e(.35+i*.07,tik(),.18);o.e(2.3+i*.07,tik(),.1)
+for c in(1.9,5.4,7.75,9.6,13.1,15.4):o.e(c-.14,wh(),.22)
+o.e(5.45,gir(1.0,900,180),.14);o.e(6.45,zil(2093,1.1),.2);o.e(6.45,tik(),.6);o.e(7.95,pop(500),.3)
+o.e(9.7,mars(1.7,5),.10);o.e(11.2,cizz(1),.04);o.e(13.15,motor(2.1),.15);o.e(13.3,zil(1568,.7),.12)
+for c in(15.7,16,16.3):o.e(c,zil(1250,.12),.12)
+final(o,17.4);o.muzik(1.95,AK1,112);o.yaz()
+o=V('pazar',19.4);o.ses('2026-12-24',2.9,3.62,6.55);o.ses('2026-12-13',0,2.4,11.0);
+import re
+L=subprocess.run(['ffmpeg','-hide_banner','-i',__import__('glob').glob(R0+'2026-12-10/*.mp3')[0],'-af','silencedetect=n=-35dB:d=0.1','-f','null','-'],capture_output=True,text=True).stderr
+st=[float(x) for x in re.findall('silence_end: ([0-9.]+)',L)];b=[x for x in st if 19<x<21.5][-1];print('kesim',b);o.ses('2026-12-10',b-.05,21.98,14.35)
+for i,f in enumerate((1568,1760,1568,2093,1976)):q=tt(.13);o.e(.15+i*.16+(i>2)*.25,np.sin(2*np.pi*(f+250*np.sin(2*np.pi*14*q))*q)*np.sin(np.pi*q/.13),.07)
+for c in(1.7,3.7,6.3,7.4,10.7,14.1):o.e(c-.14,wh(),.22)
+for c in(1.95,2.2,2.45):o.e(c,tik(),.6)
+q=tt(.5);o.e(2.62,nm(np.sign(np.sin(2*np.pi*np.cumsum(300-260*q)/SR))*np.exp(-q*3)),.12)
+o.e(3.7,fis(2.6,250,800),.12);
+for i,f in enumerate((392,370,349,330)):o.e(4.0+i*.42,gir(.5 if i==3 else .36,f,f*.96)+.4*gir(.5 if i==3 else .36,f*2,f*1.92),.12)
+o.e(6.35,pop(500),.3)
+q=tt(.9);o.e(7.55,nm(bp(nz(.9),300,3000)*(np.sin(2*np.pi*22*q)>0)),.13);o.e(8.45,zil(1760,1),.2);o.e(8.6,zil(2217,1.2),.2);o.e(8.5,pop(420),.35)
+for i,f in enumerate((784,988,1175,1568)):o.e(8.7+i*.08,zil(f,.8),.12)
+for i in range(8):o.e(11.0+i*.25,tik(),.1)
+o.e(13.3,zil(1568,.7),.16);final(o,16.2);o.muzik(6.35,AK1,120);o.yaz()

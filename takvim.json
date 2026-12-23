@@ -439,7 +439,8 @@
     "son_sahne": "takviye"
    },
    "caption": "Takviye yapanlar buraya 🔌\n\nKırmızılar bağlandı, siyah dolu akünün eksisine takıldı. Siyahın son ucu nereye?\n\nA) Bitmiş akünün eksi kutbuna\nB) Bitmiş aracın motorunda boyasız bir metal noktaya\n\nCevabınızı yorumlara yazın. Doğrusu yarın burada.\n\nSiz hangisini yapıyordunuz? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#takviye #tahminet #akü #fethiyeakü #fethiye",
-   "seslendirme": "[calmly] Takviyede son kablo nereye bağlanır? [pause] A: bitmiş akünün eksi kutbuna. B: motorun boyasız metal aksamına. Süreniz başladı. [pause] [warmly] Cevabınızı yorumlara yazın. Doğru cevap yarın burada."
+   "seslendirme": "[calmly] Takviyede son kablo nereye bağlanır? [pause] A: bitmiş akünün eksi kutbuna. B: motorun boyasız metal aksamına. Süreniz başladı. [pause] [warmly] Cevabınızı yorumlara yazın. Doğru cevap yarın burada.",
+   "cizgi_film": true
   },
   {
    "slug": "Rakam_CCA_Eksi18",
@@ -462,29 +463,15 @@
     "son_sahne": "dukkan"
    },
    "caption": "Akü etiketinde gördüğünüz \"CCA\" ne anlama geliyor? 🥶\n\nCCA, soğuk marş akımı demek. Akünün −18 °C'de marşa ne kadar akım verebildiğini gösterir.\n\nYıllar geçtikçe akünün gerçek CCA'sı düşer. Test cihazımız bunu etiketle karşılaştırır, aküde ne kadar güç kaldığını söyler.\n\nAkünüzün etiketine hiç baktınız mı? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#cca #akü #kış #fethiyeakü #fethiye",
-   "seslendirme": "[calmly] Akünün marş gücü hangi soğukta ölçülür? [pause] Eksi 18 derecede. [pause] Bu değer, akünün dondurucu soğukta marşa ne kadar akım verebildiğini gösterir. Kış sabahının sigortasıdır. [pause] [warmly] Akünüzün gücünü ölçelim."
+   "seslendirme": "[calmly] Akünün marş gücü hangi soğukta ölçülür? [pause] Eksi 18 derecede. [pause] Bu değer, akünün dondurucu soğukta marşa ne kadar akım verebildiğini gösterir. Kış sabahının sigortasıdır. [pause] [warmly] Akünüzün gücünü ölçelim.",
+   "cizgi_film": true
   },
   {
-   "slug": "Servis_Tatil_Oncesi",
+   "slug": "Pazar_Acigiz",
    "format": "hizmet",
-   "veri": {
-    "tema": "krem",
-    "kanca": "Yılbaşı yoluna",
-    "kanca2": "çıkmadan önce",
-    "kanca_sahne": "uzun_park",
-    "baslik": "Yola çıkmadan",
-    "maddeler": [
-     "Akü testi (ücretsiz)",
-     "Kutup başları temiz mi?",
-     "Silecek ve farlar",
-     "Bagajda takviye"
-    ],
-    "liste_sahne": "kontrol_listesi",
-    "son": "Yola <o>içi rahat</o> çık",
-    "son_sahne": "dukkan"
-   },
-   "caption": "Yeni yıla yolda girecekler, bu liste sizin için 🧳\n\nYola çıkmadan:\n✅ Akü testi (bizde ücretsiz, 2 dakika)\n✅ Kutup başları temiz mi?\n✅ Silecek ve farlar\n✅ Bagajda takviye kablosu ya da jump starter\n\nYolda kalmak tatilin en pahalı sürprizi. 2 dakikalık kontrol yeter.\n\nYılbaşında yola çıkıyor musunuz? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#yolculuk #akü #fethiyeakü #fethiye #yılbaşı",
-   "seslendirme": "[calmly] Yılbaşı yoluna çıkmadan önce... [pause] Akü testini yaptırın, kutup başlarına, sileceklere ve farlara bakın. Bagajda takviye kablosu olsun. [pause] [warmly] Yola içiniz rahat çıkın."
+   "cizgi_film": true,
+   "veri": {},
+   "caption": "Pazar sabahı araba çalışmadı, her yer kapalı mı? 😅\n\nPanik yok. Fethiye Akü pazar günü de açık.\n\n✅ Ücretsiz akü testi, 2 dakika\n✅ Aracınıza uygun aküyü birlikte seçeriz\n\nGelmeden önce arayın, yardımcı olalım.\n\nAkünüz sizi hiç pazar günü yolda bıraktı mı? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#pazar #akü #fethiyeakü #fethiye #oto"
   },
   {
    "slug": "Mit_Bakimsiz_Aku",
