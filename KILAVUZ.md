@@ -43,6 +43,9 @@ Instagram: **fethiyeaku** — Windsor.ai connector `instagram`, account `1784143
    ```
    Render 1–2 dakika sürer.
 
+   **Çizgi film günleri (`gun.cizgi_film` = true).** Video `cizgi/` klasöründeki ayrı motorla önceden çizilmiştir ve
+   hazır mp4 + kapak depodadır. `F.uret` ve `F.kontrol` ÇALIŞTIRMA (eski tarz kare üretir); mp4'ten ffmpeg ile birkaç kare alıp bak, aynen yayınla.
+
    **Seslendirme (ElevenLabs).** Tüm Reels'ler **Fatih Yıldırım - Deep, Clear and Rich** sesiyle
    (`voice_id 7VqWGAWwo2HMrylfKrcm`, model `eleven_v4`) seslendirilir; ton sakin, güven veren usta.
    Metin `gun['seslendirme']`'dedir: her video bölümü için bir cümle grubu, aralarında `[pause]`

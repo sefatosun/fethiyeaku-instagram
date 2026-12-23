@@ -386,30 +386,36 @@
    "seslendirme": "[calmly] Arabanız haftalardır yatıyor mu? [pause] Beklerken de tüketir. Alarm, saat ve elektronik modüller az da olsa akım çeker. [pause] Arada beş dakika çalıştırmak yetmez. [pause] Çözüm: akıllı şarj cihazı ya da düzenli uzun sürüş. [pause] [warmly] Dönünce önce akünüzü ölçtürün."
   },
   {
-   "slug": "Procharge_EFB",
-   "format": "vitrin",
+   "slug": "Far_Acik_Kaldi",
+   "format": "reels",
    "veri": {
-    "tema": "bordo",
-    "kanca": "Fethiye Akü",
-    "kanca2": "kendi markası",
-    "kanca_sahne": "dukkan",
-    "ust": "Procharge",
-    "ad": "Procharge EFB",
-    "alt": "Fethiye Akü'nün kendi markası",
-    "chips": [
-     "EFB",
-     "2 Yıl Garanti",
-     "Procharge"
+    "tema": "mor",
+    "kanca": "Farı açık",
+    "kanca2": "unuttun, akü bitti",
+    "kanca_sahne": "far_acik",
+    "adimlar": [
+     [
+      "Panik <o>yok</o>",
+      "Takviye kablosu ya da jump starter ile çalıştır.",
+      "takviye"
+     ],
+     [
+      "Sonra <o>uzun sür</o>",
+      "Kısa yol yetmez; alternatöre aküyü doldurması için zaman ver.",
+      "kisa_yol"
+     ],
+     [
+      "Bir de <o>test ettir</o>",
+      "Tamamen boşalmak akü için yıpratıcıdır; sağlığını ölçelim.",
+      "multimetre"
+     ]
     ],
-    "marka_logo": "logo-procharge.png",
-    "urun": "site/site-procharge-efb-60.jpg",
-    "neden_baslik": "Neden <o>Procharge?</o>",
-    "neden": "Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. 2 yıl garanti, Fethiye'de muhatap hep aynı.",
-    "neden_sahne": "kontrol_listesi",
-    "son": "Procharge için <o>uğra</o>"
+    "son": "Ücretsiz test <o>2 dakika</o>",
+    "son_sahne": "usta_aku"
    },
-   "caption": "Bir akünün arkasında kim duruyor? Procharge'da cevap basit: biz 🧡\n\nProcharge, Fethiye Akü'nün kendi markası. 2 yıl garantili ve muhatabınız hep aynı yer: Fethiye'deki dükkânımız.\n\nAracınıza uygun Procharge modelini birlikte seçelim.\n\nYerel bir markayla yola çıkmak size ne ifade ediyor? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#procharge #akü #fethiyeakü #fethiye #garanti",
-   "seslendirme": "[calmly] Fethiye Akü'nün kendi markası... [pause] Procharge EFB. İki yıl garantili. [pause] Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. Muhatabınız hep aynı. [pause] [warmly] Procharge için dükkânımıza uğrayın."
+   "caption": "Sabah kontağı çevirdiniz, hiç ses yok. Gece farlar açık kalmış 😬\n\n1️⃣ Panik yok: takviye kablosu ya da jump starter ile çalıştırın\n2️⃣ Sonra uzun sürün; kısa yol aküyü doldurmaz\n3️⃣ Tamamen boşalmak akü için yıpratıcıdır, bir test ettirin\n\nAkü toparladı mı, hasar mı aldı, 2 dakikada ölçüyoruz.\n\nBu sizin de başınıza geldi mi? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #farlar #fethiyeakü #fethiye #oto",
+   "seslendirme": "[calmly] Farı açık unuttunuz, akü bitti mi? [pause] Panik yok. Takviye kablosu ya da jump starter ile çalıştırın. [pause] Sonra uzun sürün. Kısa yol aküyü doldurmaz. [pause] Bir de test ettirin. Tamamen boşalmak akü için yıpratıcıdır. [pause] [warmly] Ücretsiz test, sadece 2 dakika.",
+   "cizgi_film": true
   },
   {
    "slug": "Tahmin_Son_Kablo",
@@ -500,35 +506,30 @@
    "seslendirme": "[calmly] Bakım gerektirmeyen akü hiç kontrol istemez. Sizce? [pause] Mit. Su istemez, ama kontrol ister. [pause] Şarj seviyesi, marş gücü ve kutup başları yine de düzenli kontrol edilmeli. [pause] [warmly] Yılda bir, ücretsiz test yeter."
   },
   {
-   "slug": "Far_Acik_Kaldi",
-   "format": "reels",
+   "slug": "Procharge_EFB",
+   "format": "vitrin",
    "veri": {
-    "tema": "mor",
-    "kanca": "Farı açık",
-    "kanca2": "unuttun, akü bitti",
-    "kanca_sahne": "far_acik",
-    "adimlar": [
-     [
-      "Panik <o>yok</o>",
-      "Takviye kablosu ya da jump starter ile çalıştır.",
-      "takviye"
-     ],
-     [
-      "Sonra <o>uzun sür</o>",
-      "Kısa yol yetmez; alternatöre aküyü doldurması için zaman ver.",
-      "kisa_yol"
-     ],
-     [
-      "Bir de <o>test ettir</o>",
-      "Tamamen boşalmak akü için yıpratıcıdır; sağlığını ölçelim.",
-      "multimetre"
-     ]
+    "tema": "bordo",
+    "kanca": "Fethiye Akü",
+    "kanca2": "kendi markası",
+    "kanca_sahne": "dukkan",
+    "ust": "Procharge",
+    "ad": "Procharge EFB",
+    "alt": "Fethiye Akü'nün kendi markası",
+    "chips": [
+     "EFB",
+     "2 Yıl Garanti",
+     "Procharge"
     ],
-    "son": "Ücretsiz test <o>2 dakika</o>",
-    "son_sahne": "usta_aku"
+    "marka_logo": "logo-procharge.png",
+    "urun": "site/site-procharge-efb-60.jpg",
+    "neden_baslik": "Neden <o>Procharge?</o>",
+    "neden": "Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. 2 yıl garanti, Fethiye'de muhatap hep aynı.",
+    "neden_sahne": "kontrol_listesi",
+    "son": "Procharge için <o>uğra</o>"
    },
-   "caption": "Sabah kontağı çevirdiniz, hiç ses yok. Gece farlar açık kalmış 😬\n\n1️⃣ Panik yok: takviye kablosu ya da jump starter ile çalıştırın\n2️⃣ Sonra uzun sürün; kısa yol aküyü doldurmaz\n3️⃣ Tamamen boşalmak akü için yıpratıcıdır, bir test ettirin\n\nAkü toparladı mı, hasar mı aldı, 2 dakikada ölçüyoruz.\n\nBu sizin de başınıza geldi mi? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#akü #farlar #fethiyeakü #fethiye #oto",
-   "seslendirme": "[calmly] Farı açık unuttunuz, akü bitti mi? [pause] Panik yok. Takviye kablosu ya da jump starter ile çalıştırın. [pause] Sonra uzun sürün. Kısa yol aküyü doldurmaz. [pause] Bir de test ettirin. Tamamen boşalmak akü için yıpratıcıdır. [pause] [warmly] Ücretsiz test, sadece 2 dakika."
+   "caption": "Bir akünün arkasında kim duruyor? Procharge'da cevap basit: biz 🧡\n\nProcharge, Fethiye Akü'nün kendi markası. 2 yıl garantili ve muhatabınız hep aynı yer: Fethiye'deki dükkânımız.\n\nAracınıza uygun Procharge modelini birlikte seçelim.\n\nYerel bir markayla yola çıkmak size ne ifade ediyor? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#procharge #akü #fethiyeakü #fethiye #garanti",
+   "seslendirme": "[calmly] Fethiye Akü'nün kendi markası... [pause] Procharge EFB. İki yıl garantili. [pause] Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. Muhatabınız hep aynı. [pause] [warmly] Procharge için dükkânımıza uğrayın."
   },
   {
    "slug": "Silecek_Cizirti",
