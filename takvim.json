@@ -418,29 +418,11 @@
    "cizgi_film": true
   },
   {
-   "slug": "Tahmin_Son_Kablo",
-   "format": "tahmin",
-   "veri": {
-    "tema": "gece",
-    "soru": "Takviyede son kablo <o>nereye</o> bağlanır?",
-    "soru_kisa": "Takviyede son kablo nereye bağlanır?",
-    "a": {
-     "metin": "Eksi<br><o>kutup</o>",
-     "etiket": "Bitmiş akünün eksisi"
-    },
-    "b": {
-     "metin": "Motor<br><o>şasesi</o>",
-     "etiket": "Boyasız metal aksam"
-    },
-    "ipucu": "İpucu: kıvılcım aküden uzak olmalı ⚡",
-    "kanca_sahne": "takviye",
-    "cevap": "B",
-    "cevap_aciklama": "Motor şasesi. Son bağlantıda küçük bir kıvılcım çıkabilir; bunu aküden uzakta, bitmiş aracın motorundaki boyasız bir metal noktada yapmak daha güvenlidir.",
-    "son_sahne": "takviye"
-   },
-   "caption": "Takviye yapanlar buraya 🔌\n\nKırmızılar bağlandı, siyah dolu akünün eksisine takıldı. Siyahın son ucu nereye?\n\nA) Bitmiş akünün eksi kutbuna\nB) Bitmiş aracın motorunda boyasız bir metal noktaya\n\nCevabınızı yorumlara yazın. Doğrusu yarın burada.\n\nSiz hangisini yapıyordunuz? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#takviye #tahminet #akü #fethiyeakü #fethiye",
-   "seslendirme": "[calmly] Takviyede son kablo nereye bağlanır? [pause] A: bitmiş akünün eksi kutbuna. B: motorun boyasız metal aksamına. Süreniz başladı. [pause] [warmly] Cevabınızı yorumlara yazın. Doğru cevap yarın burada.",
-   "cizgi_film": true
+   "slug": "Procharge_Tanitim",
+   "format": "vitrin",
+   "cizgi_film": true,
+   "veri": {},
+   "caption": "Fethiye'nin kendi akü markası olduğunu biliyor muydunuz? 🧡\n\nProcharge, Fethiye'nin ilk ve tek akü markası. 1975 yılından bu yana biriken tecrübemizle bu markayı biz oluşturduk.\n\n🚗 Binek araç\n🟢 Start-stop'lu araçlar için EFB\n🚚 Kamyon ve iş makinesi için ağır hizmet\n⛵ Tekneler için marin\n\nAracınıza uygun Procharge'ı birlikte seçelim, arkasında biz duralım.\n\nSizin aracınız hangisi? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#procharge #akü #fethiyeakü #fethiye #marin"
   },
   {
    "slug": "Rakam_CCA_Eksi18",
@@ -493,30 +475,26 @@
    "seslendirme": "[calmly] Bakım gerektirmeyen akü hiç kontrol istemez. Sizce? [pause] Mit. Su istemez, ama kontrol ister. [pause] Şarj seviyesi, marş gücü ve kutup başları yine de düzenli kontrol edilmeli. [pause] [warmly] Yılda bir, ücretsiz test yeter."
   },
   {
-   "slug": "Procharge_EFB",
-   "format": "vitrin",
+   "slug": "Servis_Tatil_Oncesi",
+   "format": "hizmet",
    "veri": {
-    "tema": "bordo",
-    "kanca": "Fethiye Akü",
-    "kanca2": "kendi markası",
-    "kanca_sahne": "dukkan",
-    "ust": "Procharge",
-    "ad": "Procharge EFB",
-    "alt": "Fethiye Akü'nün kendi markası",
-    "chips": [
-     "EFB",
-     "2 Yıl Garanti",
-     "Procharge"
+    "tema": "krem",
+    "kanca": "Yılbaşı yoluna",
+    "kanca2": "çıkmadan önce",
+    "kanca_sahne": "uzun_park",
+    "baslik": "Yola çıkmadan",
+    "maddeler": [
+     "Akü testi (ücretsiz)",
+     "Kutup başları temiz mi?",
+     "Silecek ve farlar",
+     "Bagajda takviye"
     ],
-    "marka_logo": "logo-procharge.png",
-    "urun": "site/site-procharge-efb-60.jpg",
-    "neden_baslik": "Neden <o>Procharge?</o>",
-    "neden": "Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. 2 yıl garanti, Fethiye'de muhatap hep aynı.",
-    "neden_sahne": "kontrol_listesi",
-    "son": "Procharge için <o>uğra</o>"
+    "liste_sahne": "kontrol_listesi",
+    "son": "Yola <o>içi rahat</o> çık",
+    "son_sahne": "dukkan"
    },
-   "caption": "Bir akünün arkasında kim duruyor? Procharge'da cevap basit: biz 🧡\n\nProcharge, Fethiye Akü'nün kendi markası. 2 yıl garantili ve muhatabınız hep aynı yer: Fethiye'deki dükkânımız.\n\nAracınıza uygun Procharge modelini birlikte seçelim.\n\nYerel bir markayla yola çıkmak size ne ifade ediyor? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#procharge #akü #fethiyeakü #fethiye #garanti",
-   "seslendirme": "[calmly] Fethiye Akü'nün kendi markası... [pause] Procharge EFB. İki yıl garantili. [pause] Kendi markamız olduğu için arkasında doğrudan biz duruyoruz. Muhatabınız hep aynı. [pause] [warmly] Procharge için dükkânımıza uğrayın."
+   "caption": "Yeni yıla yolda girecekler, bu liste sizin için 🧳\n\nYola çıkmadan:\n✅ Akü testi (bizde ücretsiz, 2 dakika)\n✅ Kutup başları temiz mi?\n✅ Silecek ve farlar\n✅ Bagajda takviye kablosu ya da jump starter\n\nYolda kalmak tatilin en pahalı sürprizi. 2 dakikalık kontrol yeter.\n\nYılbaşında yola çıkıyor musunuz? 👇\n\n📍 Fethiye ☎️ 0850 259 00 48\n\n#yolculuk #akü #fethiyeakü #fethiye #yılbaşı",
+   "seslendirme": "[calmly] Yılbaşı yoluna çıkmadan önce... [pause] Akü testini yaptırın, kutup başlarına, sileceklere ve farlara bakın. Bagajda takviye kablosu olsun. [pause] [warmly] Yola içiniz rahat çıkın."
   },
   {
    "slug": "Silecek_Cizirti",
