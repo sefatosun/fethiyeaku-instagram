@@ -18,6 +18,8 @@ logo=pathlib.Path(R0+'assets/logo-fethiyeaku.png').as_uri()
 <svg width=1080 height=1920>{defs}<g id=d></g></svg><div class=k></div><div class=v></div><svg width=1080 height=1920><g id=u></g></svg><script>window.ZARF={json.dumps(z)};window.LOGO="{logo}"</script><script src=cizim.js></script><script src=sahne.js></script>{'' if AD=='far' else f'<script src={AD}.js></script>'}''')
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1920});pg.on('pageerror',lambda e:print('HATA',e));pg.goto((D/f'{AD}.html').as_uri());pg.evaluate('document.fonts.ready')
+    pg.evaluate('''async()=>{window.__k=[];const u=new Set();for(let t=0;t<SURE;t+=.5){ciz(t);document.querySelectorAll('image').forEach(i=>u.add(i.href.baseVal))}
+      for(const x of u){const i=new Image();i.src=x;await i.decode();i.style.cssText='position:absolute;left:-9999px';document.body.appendChild(i);__k.push(i)}}''');pg.wait_for_timeout(400)
     if sys.argv[1]=='kare':
         fs=[]
         for t in sys.argv[2].split(','):pg.evaluate('t=>ciz(t)',float(t));f=D/f'{AD}_{t}.jpg';pg.screenshot(path=str(f),type='jpeg',quality=90);fs.append(Image.open(f).resize((432,768)))
