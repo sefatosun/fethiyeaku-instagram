@@ -110,3 +110,15 @@ function son(t){const e=bk((t-SONT)/.4);if(t<SONT)return'';return G(`translate(5
 window.ciz=t=>{uid=0;const p=PL.find(p=>t>=p[0]&&t<p[1]),lt=t-p[0],z=1.012+.022*lt/ (Math.min(p[1],SURE)-p[0]);
  document.getElementById('d').innerHTML=G(`translate(540,960) scale(${z}) translate(-540,-960)`,p[2](t),'filter="url(#el)"');
  document.getElementById('u').innerHTML=alt(t)+son(t)};
+
+pano=function(){return P(rr(50,330,450,26,6),'#7b4a2c')+P(rr(50,560,450,26,6),'#7b4a2c')+[[330,['#2b3340','#3f8f5a','#2b3340']],[560,['#d8dfe2','#2b3340','#c5442f']]].map(([y,c])=>c.map((k,i)=>G(`translate(${70+i*145},${y})`,P(rr(0,-118,122,118,10),k,{w:7})+P(rr(-5,-134,132,28,8),kar(k,-.2),{w:7})+P(rr(14,-152,24,20,4),'#c23a2e',{w:5})+P(rr(84,-152,24,20,4),'#3a78b8',{w:5})+R(8,-78,106,34,'#e2752a')+T(61,-52,'12V',26,'#fff8ec'))).join('')).join('')};
+// ürün fotoğrafı (pc/*.png), alt-orta hizalı
+const BB={};const FF=(k,x,y,w,op='')=>`<image href="pc/${k}.png" x="${x-w/2}" y="${y-w*BB[k]/648}" width="${w}" height="${w*BB[k]/648}" ${op}/>`;
+const pano2=(t,t0,ad,c,alt)=>{const k=bk((t-t0)/.3);return G(`translate(540,300) scale(${k})`,P(rr(-450,-110,900,alt?220:180,40),c,{sx:-16})+BY(0,alt?6:22,ad,'#fff8ec',ad.length>15?68:ad.length>10?84:104)+(alt?`<text y="78" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="44" fill="#fff3da">${alt}</text>`:''))};
+const tikk=(x,y,k,r=60)=>G(`translate(${x},${y}) scale(${k})`,P(el(0,0,r),'#3fae5a',{w:8})+L(`M${-r*.45},2L${-r*.12},${r*.38}L${r*.48},${-r*.36}`,'#fff',r*.26));
+const carpi=(x,y,k,r=60)=>G(`translate(${x},${y}) scale(${k})`,P(el(0,0,r),'#d63a2c',{w:8})+L(`M${-r*.36},${-r*.36}L${r*.36},${r*.36}M${r*.36},${-r*.36}L${-r*.36},${r*.36}`,'#fff',r*.26));
+const fisek=(x,y,k,c,n=14)=>k<=0||k>=1?'':`<g opacity="${1-k*k}">`+[...Array(n)].map((_,i)=>{const a=i/n*2*PI,r=260*Math.pow(k,.45),g=k*k*90;return L(`M${x+Math.cos(a)*r*.55},${y+S(a)*r*.55+g*.5}L${x+Math.cos(a)*r},${y+S(a)*r+g}`,c,12)+`<circle cx="${x+Math.cos(a+.2)*r*.7}" cy="${y+S(a+.2)*r*.7+g}" r="8" fill="#fff6d8"/>`}).join('')+'</g>';
+const DIS=(x,y,r,n,a,c)=>G(`translate(${x},${y}) rotate(${a})`,P([...Array(n)].map((_,i)=>{const q=i/n*2*PI,d=PI/n;const p=(rr,an)=>`${Math.cos(an)*rr},${S(an)*rr}`;return `${i?'L':'M'}${p(r,q-d*.6)}L${p(r+36,q-d*.35)}L${p(r+36,q+d*.35)}L${p(r,q+d*.6)}`}).join('')+'Z',c,{sx:-6})+P(el(0,0,r*.45),'#fff6e2')+L(`M0,${-r*.42}V${r*.42}M${-r*.42},0H${r*.42}`,INK,12));
+const parti=(c,s=1)=>G(`translate(0,-150) scale(${s}) rotate(8)`,P('M-70,20L0,-150L70,20Q0,44 -70,20Z',c,{ic:'<path d="M-60,-20L60,-60M-70,20L70,-20M-30,-70L40,-100" stroke="#fff3da" stroke-width="14"/>'})+P(el(0,-155,22),'#ffd23f',{w:6}));
+Object.assign(BB,{"a115": 466, "va60": 481, "b50": 597, "b80": 436, "ba60": 643, "b100": 414, "be60": 423, "m180": 367, "e60": 571, "m225": 408, "b75": 485, "m135": 380, "b105": 513, "e70": 499, "bs60": 459, "b60": 717, "a165": 393, "ve60": 480});
+Object.assign(BB,{"a115": 466, "va60": 580, "b50": 597, "b80": 436, "ba60": 667, "b100": 414, "be60": 513, "m180": 367, "e60": 571, "m225": 408, "b75": 485, "m135": 380, "b105": 513, "e70": 499, "bs60": 551, "b60": 717, "a165": 393, "ve60": 578});
