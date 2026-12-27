@@ -7,6 +7,15 @@ def KW(o,f):  # ses yoksa ağız hareketi için kelime zarfı
     import json
     return json.load(open(f))
 def var(g):return bool(glob.glob(R0+g+'/*.mp3'))
+def zormars(d,r0=95,r1=62,dip=.45):  # zayıf aküyle zor dönen marş: devir her sıkıştırmada düşer, giderek yavaşlar
+    q=tt(d);b=r0+(r1-r0)*(q/d);c=2*np.pi*np.cumsum(b/60*2)/SR  # 4 silindir: turda 2 sıkıştırma
+    yuk=np.clip(np.sin(c),0,1)**1.5;rp=b*(1.25-dip*2*yuk*.5);ph=2*np.pi*np.cumsum(rp*132/60)/SR  # 132 diş volan
+    dis=sum(np.sin(h*ph+h)/h**.8 for h in range(1,9));vin=np.sin(ph*2.7)*.35+np.sin(ph*5.4)*.2
+    gur=bp(nz(d),120,1400)[:len(q)]*2.2*(.35+yuk);dum=np.sin(2*np.pi*58*q)*yuk*1.6
+    y=(dis+vin)*(.45+.75*yuk)*.8+gur+dum;y=np.tanh(nm(bp(y,70,3800)[:len(q)])*1.8)
+    kl=np.zeros(len(q));k=tik();kl[:len(k)]+=k*.8
+    return nm(y*np.minimum(1,q*25)*np.minimum(1,(d-q)*9)+kl)
+def hizmars(d):return zormars(d,300,300,.22)
 W=sys.argv[1:] or['stst','marsses','yol5','yilbasi']
 YG='yeni_ses'
 def parca(o,g,L,wf=None):
@@ -38,24 +47,24 @@ if 'stst' in W:
     for c in(23.3,27.4,33.0):o.e(c,zil(1318,.7),.13)
     final(o,37.2);o.muzik(.05,AK1,118);bitir(o)
 if 'marsses' in W:
-    o=V('marsses',26.4);parca(o,'2026-12-30m',[(0,2.95,0),(3.36,5.92,4.0),(6.46,10.2,7.2),(10.36,13.3,12.4),(13.48,17.75,16.5),(18.1,20.88,21.0)],'mars_w.json')
-    for c in(.2,.5,.82,1.12):o.e(c,tik(),.45)
-    for c in(3.0,6.6,11.0,15.4,20.95):o.e(c-.14,wh(),.2)
-    for c in(3.05,3.32,3.59):o.e(c,tik(),1.0)
-    o.e(6.75,tik(),1.1);o.e(6.75,TH(),.35);o.e(11.05,mars(1.3,3.2),.42);o.e(15.45,mars(1.0,11),.40)
-    for c in(5.55,14.1):o.e(c,gir(.4,330,200),.14)
-    for c in(19.0,21.9):o.e(c,zil(1568,.8),.16)
-    final(o,23.9);o.muzik(3.9,AK2,108);bitir(o)
+    o=V('marsses',24.6);parca(o,'2026-12-30m',[(0,2.95,1.15),(10.36,13.3,5.75),(6.40,10.2,9.29),(13.48,15.55,14.25),(16.6,17.8,16.3),(18.08,20.88,18.05)],'mars_w.json')
+    o.e(0,zormars(1.35),.62);o.e(4.25,zormars(1.65,92,48),.62);o.e(13.2,hizmars(1.0),.42)
+    for c in(4.15,8.75,13.15,17.75,21.2):o.e(c-.14,wh(),.2)
+    o.e(8.9,tik(),1.1);o.e(8.9,TH(),.35)
+    for c in(7.45,16.45):o.e(c,gir(.4,330,200),.14)
+    for i in range(3):o.e(17.9+i*.18,pop(380+i*70),.25)
+    o.e(22.1,zil(1568,.8),.16);final(o,22.2);o.muzik(6.0,AK2,108);bitir(o)
 if 'yol5' in W:
-    o=V('yol5',16);g='2026-12-29';o.ses(g,0,2.25,.05);o.ses(g,2.6,3.85,2.62);o.ses(g,4.1,7.3,4.9);o.ses(g,7.4,9.58,8.4);o.ses(g,9.98,11.98,11.0)
+    o=V('yol5',20.8);g='2026-12-29'
+    for a,b,t in((0,2.25,.05),(2.6,3.85,2.62),(4.1,5.2,5.0),(5.2,6.13,7.25),(6.13,7.3,9.25),(7.4,9.58,11.25),(10.36,11.98,16.45)):o.ses(g,a,b,t)
     o.e(0,fis(2.6),.07);o.e(.1,motor(2.3),.06)
-    for c in(2.55,4.85,5.95,6.9,8.3,10.95):o.e(c-.14,wh(),.2)
-    for c in(3.1,5.4,6.5,7.45,8.9):o.e(c,zil(1318,.5),.13);o.e(c,zil(1760,.5),.09)
-    for i in range(4):o.e(4.95+i*.25,fis(.18,1500,6000),.07)
-    for c in(6.0,6.35,6.7):o.e(c,fis(.3,600,2500),.10)
-    o.e(7.05,tik(),.6);o.e(8.75,TH(),.45);o.e(10.95,motor(2.6),.12)
-    for i in range(5):o.e(11.1+i*.12,pop(420+i*60),.2)
-    q=tt(.35);o.e(13.0,nm(np.sign(np.sin(2*np.pi*370*q))+np.sign(np.sin(2*np.pi*466*q)))*np.minimum(1,(.35-q)*14),.07);final(o,13.2);o.muzik(.05,AK1,124);bitir(o)
+    for c in(2.55,4.85,7.05,9.05,11.15,13.85,16.35):o.e(c-.14,wh(),.2)
+    for c in(3.1,5.4,7.6,9.6,11.75):o.e(c,zil(1318,.5),.13);o.e(c,zil(1760,.5),.09)
+    for c in(5.5,6.0):o.e(c,pop(380),.28)
+    for c in(7.1,7.45,7.8,8.15,8.5):o.e(c,fis(.3,600,2500),.10)
+    o.e(9.2,tik(),.6);o.e(11.6,TH(),.45);o.e(16.35,motor(2.2),.10)
+    for i in range(5):o.e(14.0+i*.12,pop(420+i*60),.2)
+    final(o,18.4);o.muzik(.05,AK1,124);bitir(o)
 if 'yilbasi' in W:
     o=V('yilbasi',16.4);g='2026-12-31';o.ses(g,0,2.88,6.0);o.ses(g,13.8,15.45,10.35)
     for i in range(4):o.e(i*.95,tik(),.7);o.e(i*.95,zil(880,.5),.2)

@@ -24,6 +24,7 @@ with sync_playwright() as p:
         fs=[]
         for t in sys.argv[2].split(','):pg.evaluate('t=>ciz(t)',float(t));f=D/f'{AD}_{t}.jpg';pg.screenshot(path=str(f),type='jpeg',quality=90);fs.append(Image.open(f).resize((432,768)))
         n=min(5,len(fs));s=Image.new('RGB',(432*n,768*((len(fs)+n-1)//n)));[s.paste(f,(432*(i%n),768*(i//n))) for i,f in enumerate(fs)];s.save(D/f'{AD}_sheet.jpg',quality=88)
+    elif sys.argv[1]=='kapak':pg.evaluate('kapak()');pg.screenshot(path=sys.argv[2],type='jpeg',quality=92)
     else:
         a,c=int(sys.argv[3]),int(sys.argv[4]);ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',sys.argv[2]],stdin=subprocess.PIPE)
         for i in range(a,c):pg.evaluate('t=>ciz(t)',i/30+1e-4);ff.stdin.write(pg.screenshot(type='jpeg',quality=92))
